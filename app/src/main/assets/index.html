@@ -1,0 +1,5108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>OpenWrtApp</title>
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0d1117;
+    --surface-2: #151c26;
+    --surface-3: #1c2533;
+    --text: #ffffff;
+    --accent: #4ce5b6;
+    --accent-dim: rgba(76, 229, 182, 0.14);
+    --danger: #ff5c5c;
+    --danger-dim: rgba(255, 92, 92, 0.16);
+    --warn: #ffb84d;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  input, select, textarea { outline: none !important; }
+  input:focus, select:focus, textarea:focus { outline: none !important; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #000000 !important;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  .hidden { display: none !important; }
+
+  #login-screen {
+    min-height: 100vh;
+    padding: 24px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+  }
+  .brand-title span { color: var(--accent); }
+  .brand-sub {
+    color: #e2e8f0;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .login-panel {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 14px 14px;
+  }
+  #login-screen .field-group { margin-bottom: 10px; }
+  #login-screen .field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+  }
+  #login-screen input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: none;
+    background: var(--surface-2);
+    color: #ffffff;
+    font-size: 14.5px;
+    outline: none;
+  }
+  #login-screen input:focus {
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  #login-screen .row-2 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 8px;
+  }
+  .login-modem-switch {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 8px 0 10px;
+  }
+  .login-modem-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 6px;
+    background: var(--surface-2);
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+  }
+  .login-modem-btn.active {
+    background: rgba(76, 229, 182, 0.2);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+    font-weight: 800;
+  }
+  #login-huawei-fields .row-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #login-screen .btn-primary {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  .btn {
+    width: 100%;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff !important;
+    margin-top: 6px;
+  }
+  .btn-primary:active { transform: scale(0.99); opacity: 0.9; }
+  .btn-sm {
+    padding: 10px 13px;
+    font-size: 13px;
+    border-radius: 11px;
+    width: auto;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .btn-icon {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .topbar .btn-icon,
+  .topbar .btn-icon.btn-dark,
+  .topbar .btn-icon.btn-accent-soft,
+  .topbar .btn-icon.btn-danger-soft {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    width: 40px;
+    height: 40px;
+  }
+  .topbar .btn-icon:active {
+    background: rgba(255, 255, 255, 0.12) !important;
+  }
+  .topbar .btn-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  .btn-icon:active { transform: scale(0.95); opacity: 0.85; }
+  .btn-dark { background: var(--surface-2); color: #ffffff; }
+  .btn-accent-soft { background: var(--accent-dim); color: var(--accent); }
+  .btn-danger-soft { background: var(--danger-dim); color: var(--danger); }
+
+  #app-screen { padding-top: 66px; padding-bottom: 86px; }
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    background: #000000;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .topbar-title {
+    font-weight: 800;
+    font-size: 16px;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-host {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .container { padding: 8px 14px 20px; }
+
+  .topo-card {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 18px 10px 15px;
+    margin-bottom: 12px;
+  }
+  .topo-row {
+    display: grid;
+    grid-template-columns: 1fr 34px 1fr 34px 1fr;
+    align-items: center;
+    gap: 1px;
+  }
+  .topo-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+  }
+  .topo-icon-wrap {
+    width: 48px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+  }
+  .topo-icon-wrap svg {
+    width: 48px;
+    height: 42px;
+    display: block;
+  }
+  .topo-sub {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #9ea2aa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .topo-connector {
+    position: relative;
+    height: 44px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+  }
+  .topo-conn-labels {
+    font-size: 9px;
+    line-height: 1.15;
+    color: #9ea2aa;
+    text-align: center;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+  .topo-line-wrap {
+    position: relative;
+    width: 100%;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .topo-line-wrap::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    transform: translateY(-50%);
+    background: #334155;
+  }
+  .topo-connector.up .topo-line-wrap::before {
+    background: linear-gradient(90deg, #12c268 0%, #12c268 50%, #0c84ff 50%, #0c84ff 100%);
+  }
+  .topo-connector.down .topo-line-wrap::before {
+    background: #ff4d4f;
+  }
+  .topo-badge {
+    position: relative;
+    z-index: 2;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #334155;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .topo-connector.up .topo-badge {
+    background: #12c268;
+  }
+  .topo-connector.down .topo-badge {
+    background: #ff4d4f;
+  }
+  .topo-badge svg {
+    width: 10px;
+    height: 10px;
+    stroke: #ffffff;
+    fill: none;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .quick-access-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .quick-access-btn {
+    width: 100%;
+    padding: 14px 14px;
+    border: none;
+    border-radius: 14px;
+    background: var(--surface-2);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .quick-access-btn:active {
+    transform: scale(0.98);
+    background: var(--surface-3);
+  }
+  .quick-access-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .overview-customize-wrap {
+    margin-top: 2px;
+    margin-bottom: 6px;
+  }
+  .btn-customize-home {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-customize-home:active {
+    background: var(--surface-2);
+    transform: scale(0.99);
+  }
+  .btn-customize-home svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .settings-acc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding: 2px 0;
+  }
+  .settings-acc-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+  }
+  .native-settings-wrap {
+    padding: 4px 0 24px;
+  }
+  .native-settings-group-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 14px 4px 8px;
+    letter-spacing: 0.2px;
+  }
+  .settings-acc-card {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+  .settings-acc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .settings-acc-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+  .settings-acc-sub {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .settings-acc-arrow {
+    font-size: 18px;
+    font-weight: 600;
+    color: #94a3b8;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .settings-acc-card:not(.collapsed) .settings-acc-arrow {
+    transform: rotate(90deg);
+  }
+  .settings-acc-body {
+    padding: 4px 4px 18px;
+  }
+  .settings-acc-card.collapsed .settings-acc-body {
+    display: none;
+  }
+  .settings-field {
+    margin-bottom: 10px;
+  }
+  .settings-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+  }
+  .settings-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--surface-2);
+    color: #ffffff;
+    font-size: 14.5px;
+  }
+  .settings-field input:focus {
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: none;
+  }
+  .settings-section-desc {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .selected-shortcut-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .selected-shortcut-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .selected-shortcut-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .selected-shortcut-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+  }
+  .shortcut-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .mini-act-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 9px;
+    background: var(--surface-3);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .mini-act-btn:disabled {
+    opacity: 0.32;
+    cursor: default;
+  }
+  .mini-act-btn.danger {
+    background: var(--danger-dim);
+    color: #ff6b6b;
+  }
+  .luci-pick-group {
+    margin-top: 12px;
+  }
+  .luci-pick-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+  .luci-pick-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    cursor: pointer;
+  }
+  .luci-pick-row.picked {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: var(--surface-3);
+  }
+  .luci-pick-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #ffffff;
+    min-width: 0;
+    flex: 1;
+  }
+  .luci-pick-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: var(--surface);
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .luci-pick-row.picked .luci-pick-check {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: #1f2937;
+    color: #ffffff;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .metric-box {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 14px;
+    min-width: 0;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: #e2e8f0;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .metric-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .metric-sub {
+    font-size: 11.5px;
+    color: var(--accent);
+    margin-top: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--surface-3);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 14px;
+  }
+  .stat-row + .stat-row {
+    margin-top: 2px;
+  }
+  .stat-key {
+    color: #e2e8f0;
+    flex-shrink: 0;
+  }
+  .stat-val {
+    font-weight: 700;
+    color: #ffffff;
+    text-align: right;
+    word-break: break-word;
+    min-width: 0;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .badge-up { background: var(--accent-dim); color: var(--accent); }
+  .badge-down { background: var(--danger-dim); color: var(--danger); }
+
+  .service-card {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .service-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .service-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+    word-break: break-word;
+  }
+  .service-path {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    word-break: break-all;
+  }
+  .service-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .menu-section-card {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .menu-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 0;
+  }
+  .menu-link-item {
+    background: transparent;
+    border-radius: 0;
+    padding: 12px 8px 12px 20px;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .menu-link-item.top-level {
+    padding: 16px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .menu-link-item:active { background: rgba(255, 255, 255, 0.06); }
+  .menu-link-title {
+    font-size: 15px;
+    font-weight: 400;
+    color: #cbd5e1;
+  }
+  .menu-link-item.top-level .menu-link-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .menu-link-arrow {
+    font-size: 18px;
+    font-weight: 600;
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+  .menu-acc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .menu-acc-header:active { background: rgba(255, 255, 255, 0.06); }
+  .menu-acc-header .menu-section-title {
+    margin-bottom: 0;
+  }
+  .menu-acc-arrow {
+    font-size: 18px;
+    font-weight: 600;
+    color: #94a3b8;
+    transition: transform 0.2s ease;
+    transform: rotate(90deg);
+    flex-shrink: 0;
+  }
+  .menu-section-card.collapsed .menu-acc-arrow {
+    transform: rotate(0deg);
+  }
+  .menu-acc-body {
+    padding: 0 0 10px;
+  }
+  .menu-section-card.collapsed .menu-acc-body {
+    display: none;
+  }
+
+  .term-box {
+    background: #06080b;
+    border-radius: 14px;
+    padding: 13px;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 12.5px;
+    color: #ffffff;
+    min-height: 290px;
+    max-height: 48vh;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin-bottom: 10px;
+  }
+  .cmd-input-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  #app-screen.hidden .bottom-nav, body:has(#login-screen:not(.hidden)) .bottom-nav { display: none !important; }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #080b0f;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px 4px 12px;
+    z-index: 30;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 1px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-btn svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+  .nav-btn.active { color: var(--accent); }
+
+  .error-banner {
+    background: var(--danger-dim);
+    color: #ff8a8a;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  /* Left slide-out LuCI drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 45;
+  }
+  .side-drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 80vw;
+    max-width: 310px;
+    background: #000000;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.9);
+  }
+  .side-drawer.open {
+    transform: translateX(0);
+  }
+  .drawer-header {
+    padding: 12px 14px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #000000;
+    flex-shrink: 0;
+  }
+  .drawer-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 12px 16px;
+  }
+  .drawer-footer {
+    padding: 12px 16px 16px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    background: #000000;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+  }
+  /* Modem telemetry & Huawei mode */
+  .seg-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    background: #151c26;
+    color: #cbd5e1;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .seg-btn.active {
+    background: rgba(76, 229, 182, 0.18);
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .modem-hero {
+    background: #0d1117;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .modem-status-line {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .modem-cell-line {
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .modem-rsrp-hero {
+    background: #0d1117;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .modem-rsrp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .modem-rsrp-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #cbd5e1;
+    letter-spacing: 0.3px;
+  }
+  .modem-rsrp-qual {
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .modem-rsrp-mid {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .modem-rsrp-val {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.05;
+  }
+  .modem-rsrp-peak {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  .modem-rsrp-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #1b222c;
+    overflow: hidden;
+  }
+  .modem-rsrp-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: #fbbf24;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+  .modem-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #0d1117;
+    border-radius: 14px;
+    padding: 14px 8px;
+    margin-bottom: 12px;
+  }
+  .modem-metric-col {
+    text-align: center;
+    padding: 0 4px;
+  }
+  .modem-metric-col + .modem-metric-col {
+    border-left: 1px solid rgba(255,255,255,0.08);
+  }
+  .modem-metric-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: #94a3b8;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+  }
+  .modem-metric-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .modem-metric-qual {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .modem-metric-peak {
+    font-size: 11.5px;
+    color: #cbd5e1;
+  }
+  .modem-metric-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .m-tab-btn {
+    background: #151c26;
+    color: #cbd5e1;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-tab-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .modem-chart-wrap {
+    background: #0d1117;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .modem-chart-canvas {
+    width: 100%;
+    height: 165px;
+    display: block;
+    border-radius: 10px;
+    background: #080b0f;
+  }
+  .ok-banner {
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-top: 10px;
+    font-weight: 700;
+  }
+  .band-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .band-chip {
+    background: #151c26;
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    padding: 10px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .band-chip.active {
+    background: rgba(76, 229, 182, 0.2);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+    font-weight: 800;
+  }
+  .band-chip small {
+    display: block;
+    font-size: 10.5px;
+    color: #94a3b8;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .band-chip.active small {
+    color: var(--accent);
+  }
+  #wifi-offline-stub {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .wifi-stub-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+    background: rgba(76, 229, 182, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .wifi-stub-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .wifi-stub-desc {
+    font-size: 14px;
+    color: #cbd5e1;
+    max-width: 310px;
+    line-height: 1.45;
+    margin-bottom: 24px;
+  }
+  .wifi-stub-actions {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .public-ip-bar {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 9px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .public-ip-label {
+    color: #cbd5e1;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .public-ip-val {
+    color: var(--accent);
+    font-weight: 800;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+
+  .about-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 0 14px;
+  }
+  .about-app-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .about-app-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .about-app-ver {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+  .terms-body-text {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    white-space: pre-line;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="wifi-offline-stub" class="hidden" role="alert" aria-live="assertive">
+  <div class="wifi-stub-icon">
+    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#4ce5b6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="2" y1="2" x2="22" y2="22"/>
+      <path d="M8.5 16.5a5 5 0 0 1 7 0"/>
+      <path d="M2 8.82a15 15 0 0 1 4.17-2.65"/>
+      <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/>
+      <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/>
+      <path d="M5 12.86a10 10 0 0 1 5.17-2.89"/>
+      <line x1="12" y1="20" x2="12.01" y2="20"/>
+    </svg>
+  </div>
+  <div class="wifi-stub-title">Вы не подключены к Wi-Fi сети</div>
+  <div class="wifi-stub-desc">Управление роутером OpenWrt доступно только при подключении телефона к локальной сети Wi-Fi.</div>
+  <div class="wifi-stub-actions">
+    <button type="button" class="btn btn-primary" style="margin-top:0; background:#4ce5b6; color:#ffffff; font-weight:800;" onclick="checkWifiStubNow()">Проверить подключение</button>
+    <button type="button" class="btn btn-dark" style="margin-top:0; font-size:14.5px;" onclick="openDeviceWifiSettings()">Открыть настройки Wi-Fi</button>
+  </div>
+</div>
+
+<div id="login-screen" class="hidden">
+  <div class="logo-wrap">
+    <div class="logo-icon" style="width:48px;height:48px;border-radius:14px;background:#0b0f14;border:1px solid rgba(76,229,182,0.25);">
+      <svg width="32" height="32" viewBox="0 0 108 108" fill="none">
+            <path d="M34,47C45,37 63,37 74,47" stroke="#4CE5B6" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M41,54C48.5,47.5 59.5,47.5 67,54" stroke="#4CE5B6" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="26" y="61" width="56" height="17" rx="4" fill="#4CE5B6"/>
+            <circle cx="35" cy="69.5" r="2.6" fill="#000000"/>
+            <circle cx="43" cy="69.5" r="2.6" fill="#000000"/>
+            <circle cx="51" cy="69.5" r="2.6" fill="#000000"/>
+          </svg>
+    </div>
+    <div>
+      <div class="brand-title" style="color:#ffffff;">OpenWrtApp</div>
+      <div class="brand-sub">Управление роутером, сервисами и SSH</div>
+    </div>
+  </div>
+
+  <div class="login-panel">
+    <div id="login-step-1">
+      <div class="field-group">
+        <label class="field-label">Адрес роутера</label>
+        <input id="inp-url" type="url" placeholder="http://192.168.1.1" value="http://192.168.1.1">
+      </div>
+
+      <div class="row-2 field-group">
+        <div>
+          <label class="field-label">Логин</label>
+          <input id="inp-user" type="text" value="root" placeholder="root">
+        </div>
+        <div>
+          <label class="field-label">SSH порт</label>
+          <input id="inp-ssh" type="number" value="22" placeholder="22">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Пароль</label>
+        <input id="inp-pass" type="password" placeholder="Пароль от роутера">
+      </div>
+
+      <div class="login-modem-switch" role="group" aria-label="Выбор модема">
+        <button type="button" class="login-modem-btn active" id="login-mode-none" onclick="setLoginModemMode('none')">Нет модема</button>
+        <button type="button" class="login-modem-btn" id="login-mode-huawei" onclick="setLoginModemMode('huawei')">Внешний модем</button>
+        <button type="button" class="login-modem-btn" id="login-mode-openwrt" onclick="setLoginModemMode('openwrt')">Внутренний модем</button>
+      </div>
+
+      <button id="btn-login" class="btn btn-primary" onclick="doLogin()">Подключиться</button>
+    </div>
+
+    <div id="login-step-2" class="hidden">
+      <div style="font-size:12px; font-weight:700; color:#4ce5b6; text-transform:uppercase; letter-spacing:0.35px; margin-bottom:10px;">
+        Шаг 2 из 2 · Внешний модем Huawei
+      </div>
+      <div class="field-group">
+        <label class="field-label">Адрес модема</label>
+        <input id="login-huawei-ip" type="text" value="192.168.8.1" placeholder="192.168.8.1">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Пароль модема</label>
+        <input id="login-huawei-pass" type="password" placeholder="Пароль Huawei" onkeydown="if(event.key==='Enter') doLoginStep2()">
+      </div>
+      <div style="display:flex; gap:8px; margin-top:6px;">
+        <button type="button" id="btn-login-back" class="btn btn-dark" style="margin-top:0; width:auto; padding:12px 16px; border-radius:12px; font-size:15px;" onclick="backToLoginStep1()">Назад</button>
+        <button type="button" id="btn-login-modem" class="btn btn-primary" style="margin-top:0; flex:1; padding:12px 16px; border-radius:12px; font-size:15px;" onclick="doLoginStep2()">Подключиться</button>
+      </div>
+    </div>
+
+    <div id="login-error" class="error-banner hidden"></div>
+  </div>
+</div>
+
+<div id="app-screen" class="hidden">
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" onclick="closeDrawer()"></div>
+  <aside id="side-drawer" class="side-drawer" aria-hidden="true">
+    <div class="drawer-header" style="justify-content:flex-end;">
+      <button class="btn-icon btn-dark" title="Закрыть меню" onclick="closeDrawer()">
+        <svg viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="luci-menu-tree">Загрузка структуры меню...</div>
+    <div class="drawer-footer">OpenWrtApp · Версия 1.0.1 (199)</div>
+  </aside>
+
+  <div class="topbar" id="main-topbar">
+    <div class="topbar-left">
+      <button class="btn-icon btn-dark" id="btn-topbar-menu" title="Меню LuCI" onclick="openDrawer()">
+        <svg viewBox="0 0 24 24" style="fill:currentColor; stroke:none;">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+      <button class="btn-icon btn-dark hidden" id="btn-topbar-back" title="Назад" onclick="closeAppSettings()">
+        <svg viewBox="0 0 24 24" style="fill:currentColor; stroke:none;">
+          <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+      </button>
+      <div style="min-width:0;">
+        <div class="topbar-title" id="top-model">OpenWrtApp</div>
+        <div class="topbar-host" id="top-host">192.168.1.1</div>
+        <div class="topbar-title hidden" id="top-settings-title" style="font-size:19px;">Настройки</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-shrink:0;">
+      <button class="btn-icon btn-dark hidden" id="btn-topbar-save-settings" title="Сохранить настройки" onclick="saveAllAppSettings()">
+        <svg viewBox="0 0 24 24" style="fill:currentColor; stroke:none;">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="tab-overview" class="container">
+    <div class="topo-card">
+      <div class="topo-row">
+        <div class="topo-node" id="topo-src-node">
+          <div class="topo-icon-wrap" id="topo-src-icon">
+            <svg viewBox="0 0 52 44">
+              <circle cx="26" cy="22" r="16" stroke="#8e9299" stroke-width="2.6" fill="none"/>
+              <line x1="10" y1="22" x2="42" y2="22" stroke="#8e9299" stroke-width="2.4"/>
+              <path d="M26 6a22 22 0 0 1 6 16 22 22 0 0 1-6 16 22 22 0 0 1-6-16 22 22 0 0 1 6-16z" stroke="#8e9299" stroke-width="2.4" fill="none"/>
+            </svg>
+          </div>
+          <div class="topo-sub" id="topo-src-sub">WAN</div>
+        </div>
+
+        <div class="topo-connector" id="topo-link-1">
+          <div class="topo-conn-labels" id="topo-link1-lbl">WAN<br>Интернет</div>
+          <div class="topo-line-wrap">
+            <span class="topo-badge" id="topo-badge-1"></span>
+          </div>
+        </div>
+
+        <div class="topo-node" id="topo-rtr-node">
+          <div class="topo-icon-wrap" id="topo-rtr-icon">
+            <svg viewBox="0 0 52 44">
+              <rect x="15" y="3" width="22" height="38" rx="4" stroke="#8e9299" stroke-width="2.6" fill="none"/>
+              <rect x="22" y="9" width="8" height="18" rx="4" stroke="#8e9299" stroke-width="2" fill="none"/>
+              <circle cx="26" cy="13" r="1.2" fill="#8e9299"/>
+              <circle cx="26" cy="17" r="1.2" fill="#8e9299"/>
+              <circle cx="26" cy="21" r="1.2" fill="#8e9299"/>
+              <circle cx="26" cy="33" r="2.3" stroke="#8e9299" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div class="topo-sub">Роутер</div>
+        </div>
+
+        <div class="topo-connector" id="topo-link-2">
+          <div class="topo-conn-labels" id="topo-link2-lbl"></div>
+          <div class="topo-line-wrap">
+            <span class="topo-badge" id="topo-badge-2"></span>
+          </div>
+        </div>
+
+        <div class="topo-node" id="topo-cli-node">
+          <div class="topo-icon-wrap" id="topo-cli-icon">
+            <svg viewBox="0 0 52 44">
+              <rect x="7" y="7" width="26" height="20" rx="2.5" stroke="#8e9299" stroke-width="2.6" fill="none"/>
+              <line x1="20" y1="27" x2="20" y2="33" stroke="#8e9299" stroke-width="2.6"/>
+              <line x1="13" y1="33" x2="27" y2="33" stroke="#8e9299" stroke-width="2.6" stroke-linecap="round"/>
+              <text id="topo-cli-num" x="19" y="21" text-anchor="middle" fill="#9ea2aa" font-size="12" font-weight="700" font-family="sans-serif">0</text>
+              <rect x="29" y="17" width="13" height="20" rx="2.5" fill="#0d1117" stroke="#8e9299" stroke-width="2.6"/>
+              <line x1="34" y1="33" x2="37" y2="33" stroke="#8e9299" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="topo-sub">Устройства</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="public-ip-bar" id="public-ip-bar">
+      <span class="public-ip-label">Публичный IP</span>
+      <span class="public-ip-val" id="public-ip-val">Определение...</span>
+    </div>
+
+    <div class="quick-access-grid" id="overview-quick-grid"></div>
+
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-label">Температура CPU</div>
+        <div class="metric-value" id="m-temp">—</div>
+        <div class="metric-sub" id="m-temp-sub">Датчики платы</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Нагрузка CPU</div>
+        <div class="metric-value" id="m-cpu-pct">—</div>
+        <div class="metric-sub" id="m-load">LA: —</div>
+        <div class="progress-track"><div class="progress-fill" id="m-cpu-bar"></div></div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Оперативная память</div>
+        <div class="metric-value" id="m-ram-pct">—</div>
+        <div class="metric-sub" id="m-ram-mb">—</div>
+        <div class="progress-track"><div class="progress-fill" id="m-ram-bar"></div></div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Flash-накопитель</div>
+        <div class="metric-value" id="m-disk-pct">—</div>
+        <div class="metric-sub" id="m-disk-mb">—</div>
+        <div class="progress-track"><div class="progress-fill" id="m-disk-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="overview-customize-wrap">
+      <button type="button" class="btn-customize-home" onclick="openAppSettings('shortcuts')">
+        <svg viewBox="0 0 24 24">
+          <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+          <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+          <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+        </svg>
+        <span>Настроить главный экран</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="tab-services" class="container hidden">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Установленные сервисы и расширения</div>
+      </div>
+      <div style="font-size:13px; color:#e2e8f0;">
+        Автоматически считываются все плагины из раздела «Сервисы» (Podkop, Podkop Experimental, Whitelist и любые другие).
+      </div>
+    </div>
+    <div id="services-list">Сканирование сервисов...</div>
+  </div>
+
+  <div id="tab-monitoring" class="container hidden"></div>
+
+  <div id="tab-modem" class="container hidden">
+    <div class="card">
+
+      <div id="huawei-connected-bar" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div id="modem-conn-status" style="font-size:12.5px; color:#4ce5b6; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-sm btn-dark" style="margin-top:0;" onclick="logoutHuaweiModem()">Выход</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.08);">
+          <div id="huawei-inet-state-label" style="font-size:13.5px; font-weight:700; color:#4ce5b6;">Интернет подключён</div>
+          <button type="button" id="btn-huawei-inet-toggle" class="btn btn-sm btn-danger-soft" style="margin-top:0; padding:8px 12px; font-size:13px;" onclick="toggleHuaweiMobileData()">Отключить интернет</button>
+        </div>
+      </div>
+
+      <div id="huawei-loading-panel" class="hidden" style="padding:36px 14px; margin-top:10px; display:flex; justify-content:center; align-items:center;">
+        <div style="width:32px; height:32px; border:3px solid rgba(76,229,182,0.22); border-top-color:#4ce5b6; border-radius:50%; animation:spinHuawei 0.8s linear infinite;"></div>
+      </div>
+      <style>@keyframes spinHuawei { to { transform: rotate(360deg); } }</style>
+      <div id="huawei-auth-panel" style="background:#070a0e; border:1px solid rgba(76,229,182,0.22); border-radius:14px; padding:14px; margin-top:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:700; color:#ffffff; letter-spacing:0.2px;">Авторизация модема Huawei</div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="huawei-ip" style="color:#cbd5e1; font-size:12px;">Адрес шлюза</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="huawei-ip" type="text" value="192.168.8.1" placeholder="192.168.8.1" style="flex:1; min-width:0; background:#0d1117; color:#ffffff; border:1px solid rgba(255,255,255,0.14);">
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="huawei-pass" style="color:#cbd5e1; font-size:12px;">Пароль администратора</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="huawei-pass" type="password" placeholder="Введите пароль" style="flex:1; min-width:0; background:#0d1117; color:#ffffff; border:1px solid rgba(255,255,255,0.14); outline:none; box-shadow:none;" oninput="onHuaweiPassInput()" onkeydown="if(event.key==='Enter') connectHuaweiModem()">
+            <button type="button" id="btn-huawei-pass-toggle" class="btn btn-sm btn-dark" style="margin-top:0; height:44px; padding:0 11px; white-space:nowrap; color:#cbd5e1;" onclick="toggleHuaweiPassVisibility()">Показать</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btn-huawei-connect" class="btn btn-primary" style="margin-top:0; flex:1; background:#4ce5b6; color:#ffffff; font-weight:800;" onclick="connectHuaweiModem()">Подключиться</button>
+        </div>
+      </div>
+
+      <div id="openwrt-modem-panel" class="hidden">
+        <div style="font-size:13px; color:#cbd5e1; line-height:1.45;">
+          Опрос встроенного или USB-модема через текущий OpenWrt по SSH (<code>mmcli</code> / <code>uqmi</code>).
+        </div>
+        <button type="button" class="btn btn-primary" onclick="pollModemNow()">Обновить данные модема</button>
+      </div>
+
+      <div id="modem-error" class="error-banner hidden"></div>
+
+    </div>
+
+    <div id="modem-telemetry-box" class="hidden">
+      <div class="modem-hero">
+        <div class="modem-status-line" id="modem-signal-summary">4G · Ожидание</div>
+        <div class="modem-cell-line" id="modem-cell-details">Band — · PCI —</div>
+      </div>
+
+      <div class="modem-rsrp-hero">
+        <div class="modem-rsrp-top">
+          <div class="modem-rsrp-title">RSRP · Уровень сигнала</div>
+          <div class="modem-rsrp-qual" id="m-qual-rsrp">—</div>
+        </div>
+        <div class="modem-rsrp-mid">
+          <div class="modem-rsrp-val" id="m-val-rsrp">—</div>
+          <div class="modem-rsrp-peak" id="m-peak-rsrp">макс —</div>
+        </div>
+        <div class="modem-rsrp-track">
+          <div class="modem-rsrp-fill" id="m-bar-rsrp"></div>
+        </div>
+      </div>
+
+      <div class="modem-grid-3">
+        <div class="modem-metric-col">
+          <div class="modem-metric-name">SINR</div>
+          <div class="modem-metric-val" id="m-val-sinr">—</div>
+          <div class="modem-metric-qual" id="m-qual-sinr">—</div>
+          <div class="modem-metric-peak" id="m-peak-sinr">макс —</div>
+        </div>
+        <div class="modem-metric-col">
+          <div class="modem-metric-name">RSRQ</div>
+          <div class="modem-metric-val" id="m-val-rsrq">—</div>
+          <div class="modem-metric-qual" id="m-qual-rsrq">—</div>
+          <div class="modem-metric-peak" id="m-peak-rsrq">макс —</div>
+        </div>
+        <div class="modem-metric-col">
+          <div class="modem-metric-name">RSSI</div>
+          <div class="modem-metric-val" id="m-val-rssi">—</div>
+          <div class="modem-metric-qual" id="m-qual-rssi">—</div>
+          <div class="modem-metric-peak" id="m-peak-rssi">макс —</div>
+        </div>
+      </div>
+
+      <div class="modem-chart-wrap">
+        <div class="modem-metric-tabs">
+          <button class="m-tab-btn active" id="mtab-rsrp" onclick="selectModemChartMetric('rsrp')">RSRP</button>
+          <button class="m-tab-btn" id="mtab-sinr" onclick="selectModemChartMetric('sinr')">SINR</button>
+          <button class="m-tab-btn" id="mtab-rsrq" onclick="selectModemChartMetric('rsrq')">RSRQ</button>
+          <button class="m-tab-btn" id="mtab-rssi" onclick="selectModemChartMetric('rssi')">RSSI</button>
+        </div>
+        <canvas id="modem-chart" class="modem-chart-canvas" width="600" height="260"></canvas>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px;">
+          <span style="font-size:12px; color:#94a3b8;" id="modem-chart-caption">История замеров</span>
+          <button class="btn btn-sm btn-dark" style="margin-top:0;" onclick="resetModemPeaks()">Сброс пиков</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="modem-bands-card">
+      <div class="card-header" style="margin-bottom:10px;">
+        <div class="card-title">Выбор бэндов (4G / CA)</div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <span class="badge badge-up" id="band-active-badge">Все (Авто)</span>
+          <button type="button" id="btn-refresh-bands" class="btn-icon btn-dark" style="width:32px; height:32px; border-radius:9px;" title="Обновить бэнды с модема" onclick="refreshRouterBandsNow()">
+            <svg viewBox="0 0 24 24" style="width:16px; height:16px;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+      </div>
+      <div style="font-size:12.5px; color:#cbd5e1; margin-bottom:10px;">
+        Выберите один или несколько бэндов для агрегации (CA) либо «Все (Авто)» и нажмите «Применить бэнды».
+      </div>
+      <div class="band-grid" id="modem-band-grid"></div>
+      <input id="modem-custom-lte-hex" type="hidden" value="7FFFFFFFFFFFFFFF">
+      <button type="button" id="btn-apply-bands" class="btn btn-primary" style="margin-top:0; padding:12px 16px; font-size:14.5px;" onclick="applySelectedBands()">Применить бэнды</button>
+      <div id="band-status-msg" class="ok-banner hidden"></div>
+      <div id="band-error-msg" class="error-banner hidden"></div>
+    </div>
+  </div>
+
+  <div id="tab-settings" class="container hidden">
+    <div class="native-settings-wrap">
+      <div class="native-settings-group-label">Общие</div>
+
+      <div class="settings-acc-card collapsed" id="acc-card-modem">
+        <div class="settings-acc-header" onclick="toggleSettingsAccordion('acc-card-modem')">
+          <div style="min-width:0; flex:1;">
+            <div class="settings-acc-title">Режим работы модема</div>
+            <div class="settings-acc-sub" id="settings-modem-summary">Выбор типа модема и параметры подключения</div>
+          </div>
+          <span class="settings-acc-arrow">›</span>
+        </div>
+        <div class="settings-acc-body">
+          <div class="settings-section-desc" style="margin-bottom:10px;">
+            Выберите тип модема для текущего роутера:
+          </div>
+          <div class="login-modem-switch" style="margin-top:0; margin-bottom:12px;">
+            <button type="button" class="login-modem-btn" id="settings-mode-none" onclick="setSettingsModemMode('none')">Нет модема</button>
+            <button type="button" class="login-modem-btn" id="settings-mode-huawei" onclick="setSettingsModemMode('huawei')">Внешний модем</button>
+            <button type="button" class="login-modem-btn" id="settings-mode-openwrt" onclick="setSettingsModemMode('openwrt')">Внутренний модем</button>
+          </div>
+          <div id="settings-huawei-box" class="hidden">
+            <div class="settings-field">
+              <label for="settings-huawei-ip">Адрес модема</label>
+              <input id="settings-huawei-ip" type="text" value="192.168.8.1" placeholder="192.168.8.1">
+            </div>
+            <div class="settings-field">
+              <label for="settings-huawei-pass">Пароль администратора модема</label>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input id="settings-huawei-pass" type="password" placeholder="Пароль Huawei" style="flex:1; min-width:0;">
+                <button type="button" id="btn-settings-huawei-toggle" class="btn btn-sm btn-dark" style="margin-top:0; height:44px; padding:0 12px;" onclick="toggleSettingsHuaweiPass()">Показать</button>
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <button type="button" id="btn-settings-huawei-login" class="btn btn-dark" style="margin-top:0; width:100%; padding:13px 16px; font-size:15px; font-weight:700; border-radius:12px;" onclick="connectSettingsHuaweiModem()">Авторизоваться</button>
+            </div>
+            <div id="settings-modem-status" style="margin-top:10px; font-size:13px; color:#94a3b8;">Статус: Ожидание авторизации</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-acc-card collapsed" id="settings-shortcuts-card">
+        <div class="settings-acc-header" onclick="toggleSettingsAccordion('settings-shortcuts-card')">
+          <div style="min-width:0; flex:1;">
+            <div class="settings-acc-title">Кнопки на главном экране</div>
+            <div class="settings-acc-sub">Быстрый доступ к разделам роутера на вкладке «Обзор»</div>
+          </div>
+          <span class="settings-acc-arrow">›</span>
+        </div>
+        <div class="settings-acc-body">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div class="settings-section-desc" style="margin:0; flex:1;">
+              Выберите разделы роутера и настройте их порядок стрелками:
+            </div>
+            <button type="button" class="btn btn-sm btn-dark" style="margin-top:0;" onclick="resetHomeShortcuts()">Сбросить</button>
+          </div>
+          <div id="settings-selected-shortcuts" style="margin-bottom:12px;"></div>
+          <div id="settings-all-luci-sections" style="margin-top:12px;">
+            <div style="font-size:13px; color:#94a3b8;">Загрузка разделов роутера...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-about" class="container hidden">
+    <div class="card" style="display:flex; flex-direction:column; min-height:420px;">
+      <div class="about-hero">
+        <div class="about-app-icon" style="width:92px;height:92px;border-radius:24px;background:#0b0f14;border:1px solid rgba(76,229,182,0.25);">
+          <svg width="68" height="68" viewBox="0 0 108 108" fill="none">
+            <path d="M34,47C45,37 63,37 74,47" stroke="#4CE5B6" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M41,54C48.5,47.5 59.5,47.5 67,54" stroke="#4CE5B6" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="26" y="61" width="56" height="17" rx="4" fill="#4CE5B6"/>
+            <circle cx="35" cy="69.5" r="2.6" fill="#000000"/>
+            <circle cx="43" cy="69.5" r="2.6" fill="#000000"/>
+            <circle cx="51" cy="69.5" r="2.6" fill="#000000"/>
+          </svg>
+        </div>
+        <div class="about-app-name">OpenWrtApp</div>
+        <div class="about-app-ver">Версия 1.0.1 (199)</div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key">Автор</span>
+        <span class="stat-val">VladimirVovi</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key">Сайт</span>
+        <button type="button" class="btn btn-sm btn-dark" style="margin-top:0; color:#4ce5b6;" onclick="openExternalLink('https://github.com/VladimirVovi/OpenWrtApp-Android')">Перейти</button>
+      </div>
+      <div class="stat-row">
+        <span class="stat-key">Поддержка</span>
+        <button type="button" class="btn btn-sm btn-dark" style="margin-top:0; color:#4ce5b6;" onclick="openExternalLink('https://t.me/VladimirVovi')">Перейти</button>
+      </div>
+      <div style="flex:1 1 auto; min-height:18px;"></div>
+      <button type="button" class="btn" style="margin-top:16px; background:#000000; color:#ffffff; border:1px solid rgba(255,255,255,0.16); font-weight:800;" onclick="openTermsPage()">Пользовательское соглашение</button>
+    </div>
+  </div>
+
+  <div id="tab-terms" class="container hidden">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Пользовательское соглашение</div>
+      </div>
+      <div class="terms-body-text">1. Общие положения
+Настоящее Пользовательское соглашение регулирует использование мобильного приложения OpenWrtApp (идентификатор пакета: ru.vladimirvovi.openwrtapp).
+Разработчик и автор: VladimirVovi.
+Официальный ресурс: https://github.com/VladimirVovi/OpenWrtApp-Android
+Контакты и поддержка: https://t.me/VladimirVovi
+
+Приложение предоставляется бесплатно, без взимания платы и подписок. На текущем этапе приложение находится в стадии тестирования.
+
+2. Обработка данных и конфиденциальность
+Приложение не собирает, не хранит на сторонних серверах и не передаёт третьим лицам персональные данные, учётные данные, пароли, журналы или статистику использования.
+Весь обмен данными происходит напрямую между устройством пользователя и оборудованием пользователя (роутером OpenWrt и модемом) в локальной сети.
+
+3. Условия использования и ограничение ответственности
+Приложение распространяется по принципу «как есть» (AS IS), без каких-либо явных или подразумеваемых гарантий безошибочной работы, полной совместимости со всеми версиями прошивок и оборудования, а также непрерывной доступности функций.
+Пользователь самостоятельно несёт ответственность за корректность введённых параметров подключения, изменение настроек роутера, служб, сетевых правил и модема, а также за любые последствия таких действий.
+
+4. Связь с автором и изменения
+По вопросам работы приложения и сообщениям об ошибках пользователь может обратиться к автору через https://t.me/VladimirVovi или на странице https://github.com/VladimirVovi/OpenWrtApp-Android.
+Автор вправе изменять функциональность приложения и обновлять текст настоящего соглашения в новых версиях.</div>
+    </div>
+  </div>
+
+  <div id="tab-test" class="container hidden"></div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-overview" onclick="switchTab('overview')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Обзор</span>
+    </button>
+    <button class="nav-btn" id="nav-services" onclick="switchTab('services')">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <span>Сервисы</span>
+    </button>
+    <button class="nav-btn" id="nav-monitoring" onclick="openLuciPage('/cgi-bin/luci/admin/status/realtime', 'Мониторинг')">
+      <svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+      <span>Мониторинг</span>
+    </button>
+    <button class="nav-btn" id="nav-test" onclick="switchTab('test')">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9c0 2.7 1.2 5.1 3.1 6.8"/><path d="M12 3a9 9 0 0 1 9 9c0 2.7-1.2 5.1-3.1 6.8"/><path d="M12 13l4.2-4.2"/><circle cx="12" cy="13" r="1.6"/></svg>
+      <span>Тест</span>
+    </button>
+    <button class="nav-btn" id="nav-modem" onclick="switchTab('modem')">
+      <svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="4" y2="15"/><line x1="9" y1="20" x2="9" y2="11"/><line x1="14" y1="20" x2="14" y2="7"/><line x1="19" y1="20" x2="19" y2="4"/></svg>
+      <span>Модем</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'openwrt_active_router_v1';
+
+  let state = {
+    url: '',
+    user: 'root',
+    pass: '',
+    sshPort: 22,
+    ubusSid: '00000000000000000000000000000000',
+    activeTab: 'overview',
+    tabHistory: ['overview']
+  };
+
+  const callbacks = {};
+  let cbSeq = 1;
+
+  window.__onNativeCallback = function(id, rawJson) {
+    if (callbacks[id]) {
+      const fn = callbacks[id];
+      delete callbacks[id];
+      try {
+        fn(JSON.parse(rawJson));
+      } catch (e) {
+        fn({ ok: false, error: 'Ошибка разбора ответа' });
+      }
+    }
+  };
+
+  function callHuaweiModem(ip, pass) {
+    return new Promise((resolve) => {
+      const id = 'huawei_' + (cbSeq++);
+      callbacks[id] = (res) => resolve(res);
+      try {
+        AndroidBridge.huaweiPollSignal(id, ip, pass);
+      } catch (e) {
+        delete callbacks[id];
+        resolve({ ok: false, error: 'Мост AndroidBridge недоступен: ' + (e && e.message ? e.message : e) });
+      }
+    });
+  }
+
+  function callHuaweiGetNetMode(ip, pass) {
+    return new Promise((resolve) => {
+      const id = 'huawei_get_band_' + (cbSeq++);
+      callbacks[id] = (res) => resolve(res);
+      try {
+        AndroidBridge.huaweiGetNetMode(id, ip, pass);
+      } catch (e) {
+        delete callbacks[id];
+        resolve({ ok: false, error: 'Мост huaweiGetNetMode недоступен' });
+      }
+    });
+  }
+
+  function callHuaweiSetBand(ip, pass, networkMode, networkBand, lteBand) {
+    return new Promise((resolve) => {
+      const id = 'huawei_band_' + (cbSeq++);
+      callbacks[id] = (res) => resolve(res);
+      try {
+        AndroidBridge.huaweiSetBand(id, ip, pass, networkMode, networkBand, lteBand);
+      } catch (e) {
+        delete callbacks[id];
+        resolve({ ok: false, error: 'Мост huaweiSetBand недоступен' });
+      }
+    });
+  }
+
+  function callHuaweiDiscover() {
+    return new Promise((resolve) => {
+      const id = 'huawei_disc_' + (cbSeq++);
+      callbacks[id] = (res) => resolve(res);
+      try {
+        AndroidBridge.huaweiDiscover(id);
+      } catch (e) {
+        delete callbacks[id];
+        resolve({ ok: false, error: 'Автопоиск недоступен' });
+      }
+    });
+  }
+
+  function callUbus(object, method, params = {}) {
+    return new Promise((resolve) => {
+      const id = 'cb_' + (cbSeq++);
+      const payload = JSON.stringify({
+        jsonrpc: '2.0',
+        id: cbSeq,
+        method: 'call',
+        params: [state.ubusSid, object, method, params]
+      });
+      callbacks[id] = (res) => {
+        if (!res.ok) {
+          resolve({ ok: false, error: res.error || ('HTTP ' + res.code) });
+          return;
+        }
+        try {
+          const parsed = JSON.parse(res.body);
+          if (parsed.error) {
+            resolve({ ok: false, error: parsed.error.message || 'Ошибка ubus' });
+          } else if (Array.isArray(parsed.result)) {
+            const statusCode = parsed.result[0];
+            if (statusCode === 0) {
+              resolve({ ok: true, data: parsed.result[1] || {} });
+            } else {
+              resolve({ ok: false, code: statusCode, error: 'Код ubus: ' + statusCode });
+            }
+          } else {
+            resolve({ ok: false, error: 'Некорректный ответ ubus' });
+          }
+        } catch (e) {
+          resolve({ ok: false, error: 'Ошибка JSON от роутера' });
+        }
+      };
+      AndroidBridge.ubusCall(id, state.url, payload);
+    });
+  }
+
+  function callSsh(command) {
+    return new Promise((resolve) => {
+      const id = 'ssh_' + (cbSeq++);
+      callbacks[id] = (res) => resolve(res);
+      AndroidBridge.sshExec(id, state.url, parseInt(state.sshPort, 10) || 22, state.user, state.pass, command);
+    });
+  }
+
+  function enterApp(url, user, pass, sshPort, sid) {
+    state.url = url;
+    state.user = user;
+    state.pass = pass;
+    state.sshPort = sshPort;
+    state.ubusSid = sid || '00000000000000000000000000000000';
+    state.tabHistory = ['overview'];
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ url, user, pass, sshPort }));
+    localStorage.removeItem('openwrt_profiles');
+
+    try {
+      const mPref = JSON.parse(localStorage.getItem('openwrt_huawei_modem_v1') || 'null');
+      if (mPref) {
+        const lIp = document.getElementById('login-huawei-ip');
+        const lPass = document.getElementById('login-huawei-pass');
+        const hIp = document.getElementById('huawei-ip');
+        const hPass = document.getElementById('huawei-pass');
+        if (mPref.ip) {
+          if (lIp && !lIp.value) lIp.value = mPref.ip;
+          if (hIp) hIp.value = mPref.ip;
+        }
+        if (mPref.pass) {
+          if (lPass && !lPass.value) lPass.value = mPref.pass;
+          if (hPass) hPass.value = mPref.pass;
+        }
+      }
+    } catch (_) {}
+    syncLoginModemUI(loginModemMode);
+
+    document.getElementById('top-host').textContent = url;
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('app-screen').classList.remove('hidden'); var bn = document.querySelector('.bottom-nav'); if (bn) bn.style.display = 'grid';
+    applyModemNavVisibility();
+    renderOverviewQuickButtons();
+    menuLoadedOnce = false;
+    const wifiReady = (typeof queryNativeWifiConnected === 'function') ? queryNativeWifiConnected() : true;
+    if (!wifiReady) {
+      if (typeof window.onNativeWifiStateChanged === 'function') {
+        window.onNativeWifiStateChanged(false);
+      }
+      return;
+    }
+    loadLuciMenuTree();
+    switchTab('overview', false);
+  }
+
+  async function doLogin() {
+    let url = document.getElementById('inp-url').value.trim();
+    const user = document.getElementById('inp-user').value.trim() || 'root';
+    const pass = document.getElementById('inp-pass').value;
+    const sshPort = parseInt(document.getElementById('inp-ssh').value, 10) || 22;
+    const errBox = document.getElementById('login-error');
+    const btn = document.getElementById('btn-login');
+
+    if (!url) {
+      errBox.textContent = 'Укажите адрес роутера';
+      errBox.classList.remove('hidden');
+      return;
+    }
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = 'http://' + url;
+    }
+    url = url.replace(/\/+$/, '');
+
+    errBox.classList.add('hidden');
+    btn.textContent = 'Подключение...';
+    btn.disabled = true;
+
+    state.url = url;
+    state.user = user;
+    state.pass = pass;
+    state.sshPort = sshPort;
+    state.ubusSid = '00000000000000000000000000000000';
+
+    const auth = await callUbus('session', 'login', {
+      username: user,
+      password: pass,
+      timeout: 3600
+    });
+
+    btn.textContent = loginModemMode === 'huawei' ? 'Далее' : 'Подключиться';
+    btn.disabled = false;
+
+    if (!auth.ok || !auth.data || !auth.data.ubus_rpc_session) {
+      errBox.textContent = 'Ошибка входа: ' + (auth.error || 'проверьте адрес и пароль');
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    if (loginModemMode === 'huawei') {
+      pendingOpenWrtLogin = {
+        url,
+        user,
+        pass,
+        sshPort,
+        sid: auth.data.ubus_rpc_session
+      };
+      const savedHIp = (document.getElementById('huawei-ip')?.value || '').trim();
+      const lIpInp = document.getElementById('login-huawei-ip');
+      if (lIpInp && !lIpInp.value.trim() && savedHIp) lIpInp.value = savedHIp;
+      showLoginStep(2);
+      setTimeout(() => {
+        document.getElementById('login-huawei-pass')?.focus();
+      }, 60);
+      return;
+    }
+
+    applyLoginModemSelectionBeforeConnect();
+    enterApp(url, user, pass, sshPort, auth.data.ubus_rpc_session);
+  }
+
+  window.doLoginStep2 = async function() {
+    const errBox = document.getElementById('login-error');
+    const btnModem = document.getElementById('btn-login-modem');
+    const btnBack = document.getElementById('btn-login-back');
+    if (!pendingOpenWrtLogin) {
+      backToLoginStep1();
+      return;
+    }
+    const hIp = (document.getElementById('login-huawei-ip')?.value || '').trim() || '192.168.8.1';
+    const hPass = document.getElementById('login-huawei-pass')?.value || '';
+    if (!hPass.trim()) {
+      errBox.textContent = 'Введите пароль модема Huawei';
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    errBox.classList.add('hidden');
+    if (btnModem) {
+      btnModem.textContent = 'Подключение...';
+      btnModem.disabled = true;
+    }
+    if (btnBack) btnBack.disabled = true;
+
+    try {
+      await callHuaweiLogout(hIp);
+      const hAuth = await callHuaweiModem(hIp, hPass);
+      if (!hAuth || !hAuth.ok) {
+        errBox.textContent = 'Ошибка входа в модем Huawei: ' + ((hAuth && hAuth.error) || 'неверный пароль или адрес модема');
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const cred = pendingOpenWrtLogin;
+      pendingOpenWrtLogin = null;
+      applyLoginModemSelectionBeforeConnect();
+      showLoginStep(1);
+      enterApp(cred.url, cred.user, cred.pass, cred.sshPort, cred.sid);
+    } finally {
+      if (btnModem) {
+        btnModem.textContent = 'Подключиться';
+        btnModem.disabled = false;
+      }
+      if (btnBack) btnBack.disabled = false;
+    }
+  };
+
+  function callHuaweiLogout(ip) {
+    return new Promise((resolve) => {
+      const targetIp = (ip || document.getElementById('huawei-ip')?.value || '192.168.8.1').trim() || '192.168.8.1';
+      const id = 'huawei_logout_' + (cbSeq++);
+      callbacks[id] = (res) => resolve(res || { ok: true });
+      try {
+        if (typeof AndroidBridge !== 'undefined' && typeof AndroidBridge.huaweiLogout === 'function') {
+          AndroidBridge.huaweiLogout(id, targetIp);
+        } else {
+          delete callbacks[id];
+          resolve({ ok: true });
+        }
+      } catch (e) {
+        delete callbacks[id];
+        resolve({ ok: true });
+      }
+    });
+  }
+
+  function logout() {
+    menuLoadedOnce = false;
+    menuLoading = false;
+    pendingOpenWrtLogin = null;
+    localStorage.removeItem(STORAGE_KEY);
+    document.getElementById('app-screen').classList.add('hidden'); var bn = document.querySelector('.bottom-nav'); if (bn) bn.style.display = 'none';
+    showLoginStep(1);
+    syncLoginModemUI(loginModemMode);
+    document.getElementById('login-screen').classList.remove('hidden');
+  }
+
+  let menuLoadedOnce = false;
+  let menuLoading = false;
+
+  window.openDrawer = function() {
+    const dr = document.getElementById('side-drawer');
+    const bd = document.getElementById('drawer-backdrop');
+    if (bd) bd.classList.remove('hidden');
+    if (dr) {
+      dr.classList.add('open');
+      dr.setAttribute('aria-hidden', 'false');
+    }
+    if (!menuLoadedOnce && !menuLoading) {
+      loadLuciMenuTree();
+    }
+  };
+
+  window.closeDrawer = function() {
+    const dr = document.getElementById('side-drawer');
+    const bd = document.getElementById('drawer-backdrop');
+    if (dr) {
+      dr.classList.remove('open');
+      dr.setAttribute('aria-hidden', 'true');
+    }
+    if (bd) bd.classList.add('hidden');
+  };
+
+  window.switchTab = function(tab, pushHistory = true) {
+    closeDrawer();
+    if (!['overview', 'services', 'monitoring', 'modem', 'test', 'settings', 'about', 'terms'].includes(tab)) {
+      tab = 'overview';
+    }
+    if (pushHistory && state.activeTab !== tab) {
+      if (tab === 'overview') {
+        state.tabHistory = ['overview'];
+      } else {
+        state.tabHistory.push(tab);
+      }
+    }
+    state.activeTab = tab;
+    ['overview', 'services', 'monitoring', 'modem', 'test', 'settings', 'about', 'terms'].forEach(t => {
+      const tabEl = document.getElementById('tab-' + t);
+      if (tabEl) tabEl.classList.toggle('hidden', t !== tab);
+      const navEl = document.getElementById('nav-' + t);
+      if (navEl) navEl.classList.toggle('active', t === tab);
+    });
+    const isSettings = (tab === 'settings');
+    const isAbout = (tab === 'about');
+    const isTerms = (tab === 'terms');
+    const isSubScreen = isSettings || isAbout || isTerms;
+    const menuBtn = document.getElementById('btn-topbar-menu');
+    const backBtn = document.getElementById('btn-topbar-back');
+    const topModel = document.getElementById('top-model');
+    const topHost = document.getElementById('top-host');
+    const topSettingsTitle = document.getElementById('top-settings-title');
+    const saveSettingsBtn = document.getElementById('btn-topbar-save-settings');
+    const bottomNav = document.querySelector('.bottom-nav');
+
+    if (menuBtn) menuBtn.classList.toggle('hidden', isSubScreen);
+    if (backBtn) backBtn.classList.toggle('hidden', !isSubScreen);
+    if (topModel) topModel.classList.toggle('hidden', isSubScreen);
+    if (topHost) topHost.classList.toggle('hidden', isSubScreen);
+    if (topSettingsTitle) {
+      topSettingsTitle.textContent = isTerms ? 'Пользовательское соглашение' : (isAbout ? 'О приложении' : 'Настройки');
+      topSettingsTitle.classList.toggle('hidden', !isSubScreen);
+    }
+    if (saveSettingsBtn) saveSettingsBtn.classList.toggle('hidden', !isSettings);
+    if (bottomNav) bottomNav.classList.toggle('hidden', isSubScreen);
+
+    refreshCurrentTab();
+  };
+
+  window.handleAppBack = function() {
+    const dr = document.getElementById('side-drawer');
+    if (dr && dr.classList.contains('open')) {
+      closeDrawer();
+      return;
+    }
+    const appVisible = !document.getElementById('app-screen').classList.contains('hidden');
+    if (!appVisible) {
+      AndroidBridge.exitApp();
+      return;
+    }
+    if (state.tabHistory.length > 1) {
+      state.tabHistory.pop();
+      const prevTab = state.tabHistory[state.tabHistory.length - 1] || 'overview';
+      switchTab(prevTab, false);
+      return;
+    }
+    if (state.activeTab !== 'overview') {
+      state.tabHistory = ['overview'];
+      switchTab('overview', false);
+      return;
+    }
+    AndroidBridge.exitApp();
+  };
+
+  async function ensureUbusSession() {
+    const check = await callUbus('system', 'board', {});
+    if (check.ok) return check;
+    const auth = await callUbus('session', 'login', {
+      username: state.user,
+      password: state.pass,
+      timeout: 3600
+    });
+    if (auth.ok && auth.data && auth.data.ubus_rpc_session) {
+      state.ubusSid = auth.data.ubus_rpc_session;
+      return await callUbus('system', 'board', {});
+    }
+    return check;
+  }
+
+  const HOME_SHORTCUTS_KEY = 'openwrt_home_shortcuts_v1';
+  const DEFAULT_HOME_SHORTCUTS = [
+    { route: 'admin/network/network', title: 'Интерфейсы' },
+    { route: 'admin/network/wireless', title: 'Wi-Fi' }
+  ];
+
+  function getHomeShortcutsStorageKey() {
+    const cleanUrl = String(state.url || '').trim().replace(/\/+$/, '');
+    return HOME_SHORTCUTS_KEY + (cleanUrl ? '_' + cleanUrl : '');
+  }
+
+  function loadHomeShortcuts() {
+    try {
+      const raw = localStorage.getItem(getHomeShortcutsStorageKey());
+      if (raw !== null) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          return arr.filter(x => x && typeof x.route === 'string' && typeof x.title === 'string');
+        }
+      }
+    } catch (_) {}
+    return DEFAULT_HOME_SHORTCUTS.map(x => ({ ...x }));
+  }
+
+  function saveHomeShortcuts(list) {
+    try {
+      localStorage.setItem(getHomeShortcutsStorageKey(), JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function getShortcutIconSvg(route) {
+    const r = String(route || '').toLowerCase();
+    if (r.includes('wireless') || r.includes('wifi')) {
+      return '<svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>';
+    }
+    if (r.includes('network/network') || r.includes('iface')) {
+      return '<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="18" y2="12"/></svg>';
+    }
+    if (r.includes('firewall')) {
+      return '<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+    }
+    if (r.includes('reboot') || r.includes('system')) {
+      return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+    }
+    if (r.includes('services')) {
+      return '<svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+  }
+
+  function renderOverviewQuickButtons() {
+    const grid = document.getElementById('overview-quick-grid');
+    if (!grid) return;
+    const list = loadHomeShortcuts();
+    if (!list.length) {
+      grid.style.display = 'none';
+      grid.innerHTML = '';
+      return;
+    }
+    grid.style.display = 'grid';
+    grid.innerHTML = list.map(item => {
+      const cleanRoute = String(item.route || '').replace(/^\/+|\/+$/g, '');
+      const luciUrl = '/cgi-bin/luci/' + cleanRoute;
+      const safeTitle = escapeHtml(item.title);
+      return `<button type="button" class="quick-access-btn" onclick="openLuciPage('${escapeHtml(luciUrl)}', '${safeTitle}')">
+        ${getShortcutIconSvg(cleanRoute)}
+        <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${safeTitle}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function syncSettingsModemUI() {
+    ['none', 'huawei', 'openwrt'].forEach(m => {
+      document.getElementById('settings-mode-' + m)?.classList.toggle('active', m === loginModemMode);
+    });
+    const hBox = document.getElementById('settings-huawei-box');
+    if (hBox) hBox.classList.toggle('hidden', loginModemMode !== 'huawei');
+    const sIp = document.getElementById('settings-huawei-ip');
+    const sPass = document.getElementById('settings-huawei-pass');
+    const hIp = document.getElementById('huawei-ip');
+    const hPass = document.getElementById('huawei-pass');
+    if (sIp && hIp) sIp.value = hIp.value || '192.168.8.1';
+    if (sPass && hPass) sPass.value = hPass.value || '';
+  }
+
+  window.setSettingsModemMode = function(mode) {
+    setLoginModemMode(mode);
+    syncSettingsModemUI();
+    if (mode === 'none') {
+      if (typeof stopModemAutoPoll === 'function') stopModemAutoPoll();
+      huaweiConnected = false;
+      huaweiLoggedOut = true;
+      lastHuaweiConnLabel = '';
+      if (typeof clearModemTelemetryUI === 'function') clearModemTelemetryUI();
+      if (typeof saveModemPrefs === 'function') saveModemPrefs();
+    } else if (mode === 'openwrt') {
+      if (typeof stopModemAutoPoll === 'function') stopModemAutoPoll();
+      huaweiConnected = false;
+      modemSourceMode = 'openwrt';
+      if (typeof saveModemPrefs === 'function') saveModemPrefs();
+      if (typeof applyModemSourceUI === 'function') applyModemSourceUI();
+    } else if (mode === 'huawei') {
+      modemSourceMode = 'huawei';
+      huaweiLoggedOut = false;
+      if (typeof saveModemPrefs === 'function') saveModemPrefs();
+      if (typeof applyModemSourceUI === 'function') applyModemSourceUI();
+    }
+  };
+
+  window.saveSettingsHuaweiParams = function() {
+    const sIp = (document.getElementById('settings-huawei-ip')?.value || '').trim() || '192.168.8.1';
+    const sPass = document.getElementById('settings-huawei-pass')?.value || '';
+    const hIp = document.getElementById('huawei-ip');
+    const hPass = document.getElementById('huawei-pass');
+    const lIp = document.getElementById('login-huawei-ip');
+    const lPass = document.getElementById('login-huawei-pass');
+    if (hIp) hIp.value = sIp;
+    if (hPass) hPass.value = sPass;
+    if (lIp) lIp.value = sIp;
+    if (lPass) lPass.value = sPass;
+    setLoginModemMode('huawei');
+    modemSourceMode = 'huawei';
+    huaweiLoggedOut = false;
+    if (typeof saveModemPrefs === 'function') saveModemPrefs();
+    if (typeof applyModemSourceUI === 'function') applyModemSourceUI();
+    const st = document.getElementById('settings-modem-status');
+    if (st) {
+      st.textContent = 'Настройки модема сохранены';
+      st.classList.remove('hidden');
+    }
+  };
+
+  window.toggleDrawerSection = function(hdrEl) {
+    const card = hdrEl && hdrEl.closest('.menu-section-card');
+    if (card) card.classList.toggle('collapsed');
+  };
+
+  window.showCenterNotice = function(message, isError = false) {
+    let modal = document.getElementById('__owrt_center_notice_modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = '__owrt_center_notice_modal';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;pointer-events:none;opacity:0;transition:opacity 0.2s ease;';
+      modal.innerHTML =
+        '<div id="__owrt_center_notice_card" style="pointer-events:auto;background:#1c1d20;border-radius:22px;padding:22px 24px;max-width:300px;width:100%;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,0.88);display:flex;flex-direction:column;align-items:center;gap:12px;">' +
+          '<div id="__owrt_center_notice_badge" style="width:48px;height:48px;border-radius:15px;background:#4ce5b6;display:flex;align-items:center;justify-content:center;"></div>' +
+          '<div id="__owrt_center_notice_text" style="color:#ffffff;font-size:15px;font-weight:700;line-height:1.35;"></div>' +
+        '</div>';
+      document.body.appendChild(modal);
+    }
+    const badge = document.getElementById('__owrt_center_notice_badge');
+    const text = document.getElementById('__owrt_center_notice_text');
+    if (badge) {
+      badge.style.background = isError ? '#ff5c5c' : '#4ce5b6';
+      badge.innerHTML = isError
+        ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+        : '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    }
+    if (text) {
+      text.textContent = String(message || '');
+    }
+    modal.style.display = 'flex';
+    requestAnimationFrame(() => {
+      modal.style.opacity = '1';
+    });
+    clearTimeout(window.__centerNoticeTimer);
+    window.__centerNoticeTimer = setTimeout(() => {
+      modal.style.opacity = '0';
+      setTimeout(() => {
+        if (modal.style.opacity === '0') modal.style.display = 'none';
+      }, 220);
+    }, 1600);
+  };
+
+  window.saveAllAppSettings = function() {
+    const modeHuawei = document.getElementById('settings-mode-huawei')?.classList.contains('active');
+    const modeOpenwrt = document.getElementById('settings-mode-openwrt')?.classList.contains('active');
+    if (modeHuawei) {
+      saveSettingsHuaweiParams();
+    } else if (modeOpenwrt) {
+      setSettingsModemMode('openwrt');
+    } else {
+      setSettingsModemMode('none');
+    }
+    if (typeof loadHomeShortcuts === 'function' && typeof saveHomeShortcuts === 'function') {
+      saveHomeShortcuts(loadHomeShortcuts());
+    }
+    if (typeof renderOverviewQuickButtons === 'function') {
+      renderOverviewQuickButtons();
+    }
+    const saveBtn = document.getElementById('btn-topbar-save-settings');
+    if (saveBtn) {
+      saveBtn.style.color = '#4ce5b6';
+      saveBtn.style.transform = 'scale(1.12)';
+      clearTimeout(window.__saveCheckTimer);
+      window.__saveCheckTimer = setTimeout(() => {
+        saveBtn.style.color = '#ffffff';
+        saveBtn.style.transform = '';
+      }, 1600);
+    }
+    window.showCenterNotice('Настройки сохранены', false);
+  };
+
+  window.connectSettingsHuaweiModem = async function() {
+    saveSettingsHuaweiParams();
+    const st = document.getElementById('settings-modem-status');
+    const btn = document.getElementById('btn-settings-huawei-login');
+    if (btn) btn.disabled = true;
+    if (st) {
+      st.textContent = 'Статус: Подключение к модему...';
+      st.style.color = '#94a3b8';
+      st.classList.remove('hidden');
+    }
+    try {
+      huaweiLoggedOut = false;
+      if (typeof saveModemPrefs === 'function') saveModemPrefs();
+      if (typeof pollModemNow === 'function') {
+        await pollModemNow(false);
+      }
+      if (st) {
+        if (huaweiConnected) {
+          st.textContent = 'Авторизация прошла успешно';
+          st.style.color = '#4ce5b6';
+        } else {
+          st.textContent = 'Статус: Проверьте адрес и пароль модема';
+          st.style.color = '#ff5c5c';
+        }
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  window.toggleHomeShortcut = function(route, title) {
+    const cleanRoute = String(route || '').replace(/^\/+|\/+$/g, '');
+    if (!cleanRoute) return;
+    const list = loadHomeShortcuts();
+    const idx = list.findIndex(x => String(x.route).replace(/^\/+|\/+$/g, '') === cleanRoute);
+    if (idx !== -1) {
+      list.splice(idx, 1);
+    } else {
+      list.push({ route: cleanRoute, title: String(title || cleanRoute) });
+    }
+    saveHomeShortcuts(list);
+    renderOverviewQuickButtons();
+    renderHomeShortcutsSettings();
+  };
+
+  window.moveHomeShortcut = function(index, delta) {
+    const list = loadHomeShortcuts();
+    const target = index + delta;
+    if (index < 0 || index >= list.length || target < 0 || target >= list.length) return;
+    const tmp = list[index];
+    list[index] = list[target];
+    list[target] = tmp;
+    saveHomeShortcuts(list);
+    renderOverviewQuickButtons();
+    renderHomeShortcutsSettings();
+  };
+
+  window.resetHomeShortcuts = function() {
+    const defList = DEFAULT_HOME_SHORTCUTS.map(x => ({ ...x }));
+    saveHomeShortcuts(defList);
+    renderOverviewQuickButtons();
+    renderHomeShortcutsSettings();
+  };
+
+  function renderHomeShortcutsSettings() {
+    const selBox = document.getElementById('settings-selected-shortcuts');
+    const allBox = document.getElementById('settings-all-luci-sections');
+    if (!selBox || !allBox) return;
+
+    const current = loadHomeShortcuts();
+    const selectedSet = new Set(current.map(x => String(x.route).replace(/^\/+|\/+$/g, '')));
+
+    if (!current.length) {
+      selBox.innerHTML = '<div style="font-size:12.5px; color:#94a3b8; padding:6px 0;">Кнопки не выбраны — отметьте нужные пункты ниже.</div>';
+    } else {
+      selBox.innerHTML = current.map((item, idx) => `
+        <div class="selected-shortcut-item">
+          <div class="selected-shortcut-info">
+            <div class="selected-shortcut-title">${idx + 1}. ${escapeHtml(item.title)}</div>
+            <div class="selected-shortcut-sub">/${escapeHtml(item.route)}</div>
+          </div>
+          <div class="shortcut-actions">
+            <button type="button" class="mini-act-btn" title="Вверх" ${idx === 0 ? 'disabled' : ''} onclick="moveHomeShortcut(${idx}, -1)">↑</button>
+            <button type="button" class="mini-act-btn" title="Вниз" ${idx === current.length - 1 ? 'disabled' : ''} onclick="moveHomeShortcut(${idx}, 1)">↓</button>
+            <button type="button" class="mini-act-btn danger" title="Убрать" onclick="toggleHomeShortcut('${escapeHtml(item.route)}', '${escapeHtml(item.title)}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const sections = Array.isArray(window.__luciMenuSections) ? window.__luciMenuSections : [];
+    if (!sections.length) {
+      allBox.innerHTML = '<div style="font-size:12.5px; color:#94a3b8;">Чтение разделов меню с роутера...</div>';
+      if (!menuLoading && typeof loadLuciMenuTree === 'function') {
+        loadLuciMenuTree();
+      }
+      return;
+    }
+
+    allBox.innerHTML = sections.map(sec => {
+      const rows = (sec.items || []).map(item => {
+        const cleanRoute = String(item.route || '').replace(/^\/+|\/+$/g, '');
+        const isPicked = selectedSet.has(cleanRoute);
+        const safeRoute = escapeHtml(cleanRoute);
+        const safeTitle = escapeHtml(item.title);
+        return `<div class="luci-pick-row ${isPicked ? 'picked' : ''}" onclick="toggleHomeShortcut('${safeRoute}', '${safeTitle}')">
+          <div class="luci-pick-label">${safeTitle}</div>
+          <div class="luci-pick-check">${isPicked ? '✓' : ''}</div>
+        </div>`;
+      }).join('');
+      return `<div class="luci-pick-group">
+        <div class="luci-pick-group-title">${escapeHtml(sec.title)}</div>
+        ${rows}
+      </div>`;
+    }).join('');
+  }
+
+  window.toggleSettingsAccordion = function(cardId) {
+    const el = document.getElementById(cardId);
+    if (el) el.classList.toggle('collapsed');
+  };
+
+  window.toggleSettingsHuaweiPass = function() {
+    const inp = document.getElementById('settings-huawei-pass');
+    const btn = document.getElementById('btn-settings-huawei-toggle');
+    if (!inp) return;
+    const isPass = inp.type === 'password';
+    inp.type = isPass ? 'text' : 'password';
+    if (btn) btn.textContent = isPass ? 'Скрыть' : 'Показать';
+  };
+
+
+
+  window.closeAppSettings = function() {
+    if (state.tabHistory.length > 1) {
+      state.tabHistory.pop();
+      const prevTab = state.tabHistory[state.tabHistory.length - 1] || 'overview';
+      switchTab(prevTab, false);
+    } else {
+      switchTab('overview', false);
+    }
+  };
+
+  window.openAboutPage = function() {
+    switchTab('about', true);
+  };
+
+
+  window.openExternalLink = function(url) {
+    if (!url) return;
+    try {
+      if (window.AndroidBridge && typeof AndroidBridge.openExternalUrl === 'function') {
+        AndroidBridge.openExternalUrl(url);
+        return;
+      }
+    } catch (_) {}
+    try {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (_) {
+      location.href = url;
+    }
+  };
+
+  window.openTermsPage = function() {
+    switchTab('terms', true);
+  };
+
+  window.openAppSettings = function(focusSection) {
+    switchTab('settings', true);
+    const shCard = document.getElementById('settings-shortcuts-card');
+    const mdCard = document.getElementById('acc-card-modem');
+    if (focusSection === 'shortcuts') {
+      if (shCard) shCard.classList.remove('collapsed');
+      if (mdCard) mdCard.classList.add('collapsed');
+      setTimeout(() => {
+        shCard?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } else {
+      if (mdCard) mdCard.classList.add('collapsed');
+      if (shCard) shCard.classList.add('collapsed');
+    }
+  };
+
+
+  let __publicIpCache = { ip: '', ts: 0, inflight: false };
+
+  async function refreshPublicIpAsync(force = false) {
+    const el = document.getElementById('public-ip-val');
+    if (!el) return;
+    const now = Date.now();
+    if (!force && __publicIpCache.ip && (now - __publicIpCache.ts) < 25000) {
+      el.textContent = __publicIpCache.ip;
+      return;
+    }
+    if (__publicIpCache.inflight) return;
+    __publicIpCache.inflight = true;
+    if (!__publicIpCache.ip) el.textContent = 'Определение...';
+
+    try {
+      const cmd = `
+        IP=""
+        for fn in /tmp/public_ip.cache /var/run/public_ip.cache; do
+          if [ -s "$fn" ]; then IP=$(cat "$fn" 2>/dev/null | head -n 1 | tr -d '[:space:]'); [ -n "$IP" ] && break; fi
+        done
+        if [ -z "$IP" ]; then
+          if command -v curl >/dev/null 2>&1; then
+            IP=$(curl -s --connect-timeout 2 --max-time 3 https://api.ipify.org 2>/dev/null || curl -s --connect-timeout 2 --max-time 3 https://ifconfig.me/ip 2>/dev/null)
+          elif command -v wget >/dev/null 2>&1; then
+            IP=$(wget -q -T 3 -O - https://api.ipify.org 2>/dev/null || wget -q -T 3 -O - https://ifconfig.me/ip 2>/dev/null)
+          elif command -v uclient-fetch >/dev/null 2>&1; then
+            IP=$(uclient-fetch -q -T 3 -O - https://api.ipify.org 2>/dev/null)
+          fi
+        fi
+        printf "%s" "$(echo "$IP" | tr -d '\r\n' | head -c 64)"
+      `;
+      const res = await callSsh(cmd);
+      const val = (res && res.ok ? String(res.output || '') : '').trim();
+      if (val && /^[0-9a-fA-F:.]{7,45}$/.test(val)) {
+        __publicIpCache = { ip: val, ts: Date.now(), inflight: false };
+        if (el) el.textContent = val;
+      } else if (__publicIpCache.ip) {
+        if (el) el.textContent = __publicIpCache.ip;
+      } else {
+        if (el) el.textContent = 'Н/Д';
+      }
+    } catch (_) {
+      __publicIpCache.inflight = false;
+      if (el && !__publicIpCache.ip) el.textContent = 'Н/Д';
+    } finally {
+      __publicIpCache.inflight = false;
+    }
+  }
+
+  function refreshCurrentTab() {
+    if (typeof queryNativeWifiConnected === 'function' && !queryNativeWifiConnected()) {
+      return;
+    }
+    if (state.activeTab === 'overview') {
+      renderOverviewQuickButtons();
+      loadOverview();
+    }
+    if (state.activeTab === 'settings') {
+      syncSettingsModemUI();
+      renderHomeShortcutsSettings();
+    }
+    if (state.activeTab === 'services') loadServices();
+    if (state.activeTab === 'modem') {
+      if (!isModemTabEnabled()) {
+        switchTab('overview', false);
+        return;
+      }
+      const errEl = document.getElementById('modem-error');
+      if (errEl) {
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+      }
+      const savedPass = (document.getElementById('huawei-pass')?.value || '').trim();
+      const shouldAutoAuth = modemSourceMode === 'huawei' && !huaweiLoggedOut && !huaweiConnected && savedPass.length > 0;
+      if (shouldAutoAuth) {
+        setHuaweiLoadingUI(true);
+      }
+      pollModemNow(!shouldAutoAuth);
+    }
+    if (state.activeTab === 'test' && window.TestSpeedActivity && typeof window.TestSpeedActivity.init === 'function') {
+      window.TestSpeedActivity.init();
+    }
+  }
+
+  async function loadOverview() {
+    const telemetryCmd = `
+      echo "TEMP:$(cat /sys/class/thermal/thermal_zone*/temp 2>/dev/null | tr '\n' ' ')"
+      echo "DISK:$(df -m /overlay 2>/dev/null | tail -n 1 | awk '{print $2,$3,$4,$5}')"
+      echo "CONN:$(cat /proc/sys/net/netfilter/nf_conntrack_count 2>/dev/null)/$(cat /proc/sys/net/netfilter/nf_conntrack_max 2>/dev/null)"
+      echo "LEASES:$(wc -l < /tmp/dhcp.leases 2>/dev/null || echo 0)"
+      echo "CORES:$(grep -c '^processor' /proc/cpuinfo 2>/dev/null || echo 1)"
+      if command -v iwinfo >/dev/null 2>&1; then
+        iwinfo 2>/dev/null | awk '
+          /^[A-Za-z0-9_.-]+[[:space:]]+ESSID:/ {
+            active = ($0 !~ /ESSID:[[:space:]]*unknown/)
+          }
+          active && /Channel:/ {
+            if ($0 ~ /\(2\.4[0-9]* GHz\)/) print "WIFI24:1"
+            if ($0 ~ /\(5\.[0-9]* GHz\)/) print "WIFI5:1"
+          }
+        ' | sort -u
+      fi
+    `;
+
+    const board = await ensureUbusSession();
+    const [info, net, sshStats, wifiStatus] = await Promise.all([
+      callUbus('system', 'info', {}),
+      callUbus('network.interface', 'dump', {}),
+      callSsh(telemetryCmd),
+      callUbus('network.wireless', 'status', {})
+    ]);
+
+    const hPass = (document.getElementById('huawei-pass')?.value || '').trim();
+    if (isModemTabEnabled() && typeof modemSourceMode !== 'undefined' && modemSourceMode === 'huawei' &&
+        (typeof huaweiLoggedOut === 'undefined' || !huaweiLoggedOut) &&
+        hPass.length > 0 && typeof pollModemNow === 'function') {
+      await pollModemNow(true);
+    }
+
+    if (board.ok && board.data) {
+      document.getElementById('top-model').textContent = 'OpenWrtApp';
+    }
+
+    let cores = 1;
+    let leaseCount = 0;
+    let sshWifi24 = false;
+    let sshWifi5 = false;
+    if (sshStats.ok && sshStats.output) {
+      const lines = sshStats.output.split('\n');
+      lines.forEach(line => {
+        if (line.startsWith('TEMP:')) {
+          const vals = line.slice(5).trim().split(/\s+/).map(Number).filter(n => !isNaN(n) && n > 0);
+          if (vals.length) {
+            const maxRaw = Math.max(...vals);
+            const deg = maxRaw > 1000 ? (maxRaw / 1000).toFixed(1) : maxRaw.toFixed(1);
+            const tempEl = document.getElementById('m-temp');
+            tempEl.textContent = deg + ' °C';
+            const numDeg = parseFloat(deg);
+            tempEl.style.color = numDeg >= 80 ? '#ff5c5c' : (numDeg >= 68 ? '#ffb84d' : '#4ce5b6');
+            document.getElementById('m-temp-sub').textContent = vals.length > 1
+              ? 'Зоны: ' + vals.map(v => (v > 1000 ? (v / 1000).toFixed(0) : v) + '°').join(' / ')
+              : 'Термодатчик SoC';
+          } else {
+            document.getElementById('m-temp').textContent = 'Н/Д';
+          }
+        }
+        if (line.startsWith('DISK:')) {
+          const p = line.slice(5).trim().split(/\s+/);
+          if (p.length >= 4) {
+            const totalM = p[0];
+            const usedM = p[1];
+            const pctStr = p[3];
+            const pctNum = parseInt(pctStr, 10) || 0;
+            document.getElementById('m-disk-pct').textContent = pctStr;
+            document.getElementById('m-disk-mb').textContent = `${usedM} / ${totalM} МБ`;
+            document.getElementById('m-disk-bar').style.width = Math.min(100, pctNum) + '%';
+          }
+        }
+        if (line.startsWith('LEASES:')) {
+          leaseCount = parseInt(line.slice(7).trim(), 10) || 0;
+        }
+        if (line.startsWith('CORES:')) {
+          cores = Math.max(1, parseInt(line.slice(6).trim(), 10) || 1);
+        }
+        if (line.trim() === 'WIFI24:1') sshWifi24 = true;
+        if (line.trim() === 'WIFI5:1') sshWifi5 = true;
+      });
+    }
+
+    if (info.ok && info.data) {
+      if (Array.isArray(info.data.load)) {
+        const l1 = info.data.load[0] / 65536;
+        const lStr = info.data.load.map(v => (v / 65536).toFixed(2)).join(' • ');
+        const cpuPct = Math.min(100, Math.round((l1 / cores) * 100));
+        document.getElementById('m-cpu-pct').textContent = cpuPct + '%';
+        document.getElementById('m-load').textContent = 'LA: ' + lStr;
+        document.getElementById('m-cpu-bar').style.width = cpuPct + '%';
+      }
+      if (info.data.memory) {
+        const totalMb = Math.round(info.data.memory.total / 1048576);
+        const freeMb = Math.round((info.data.memory.free + (info.data.memory.buffered || 0)) / 1048576);
+        const usedMb = Math.max(0, totalMb - freeMb);
+        const pct = totalMb > 0 ? Math.min(100, Math.round((usedMb / totalMb) * 100)) : 0;
+        document.getElementById('m-ram-pct').textContent = pct + '%';
+        document.getElementById('m-ram-mb').textContent = `${usedMb} / ${totalMb} МБ`;
+        document.getElementById('m-ram-bar').style.width = pct + '%';
+      }
+    }
+
+    let hasInet = false;
+    let wanUp = false;
+    if (net.ok && net.data && Array.isArray(net.data.interface)) {
+      net.data.interface.forEach(iface => {
+        if (iface.interface === 'loopback') return;
+        const up = iface.up === true;
+        const hasRoute = Array.isArray(iface.route) && iface.route.some(r => r.target === '0.0.0.0' && (r.mask === 0 || r.mask === '0'));
+        const hasGw = Boolean(iface.nexthop && iface.nexthop !== '0.0.0.0') || hasRoute;
+        if (up && hasGw) hasInet = true;
+        if ((iface.interface === 'wan' || iface.interface === 'wan6') && up) wanUp = true;
+      });
+    }
+    const ubusState = extractWifiBandStates(wifiStatus);
+    const wifiBandState = {
+      has24: Boolean(sshWifi24 || ubusState.has24),
+      has5: Boolean(sshWifi5 || ubusState.has5)
+    };
+    const huaweiModemActive = modemSourceMode === 'huawei' && huaweiConnected && !huaweiLoggedOut && lastModemSample;
+    const effectiveInet = huaweiModemActive
+      ? (lastModemSample.dataConnected !== false)
+      : (hasInet || wanUp);
+    window.__lastOverviewClientCount = leaseCount;
+    window.__lastOverviewWifiState = wifiBandState;
+    window.__lastRouterWanUp = (hasInet || wanUp);
+    syncOverviewTopology(effectiveInet, leaseCount, wifiBandState);
+    refreshPublicIpAsync(false);
+  }
+
+  function extractWifiBandStates(wifiResp) {
+    let has24 = false;
+    let has5 = false;
+    if (!wifiResp || !wifiResp.ok || !wifiResp.data || typeof wifiResp.data !== 'object') {
+      return { has24, has5 };
+    }
+    const data = wifiResp.data;
+    Object.keys(data).forEach((radioKey) => {
+      const radio = data[radioKey];
+      if (!radio || typeof radio !== 'object') return;
+      const ifaces = Array.isArray(radio.interfaces) ? radio.interfaces : [];
+      const activeIface = ifaces.some(ifc => {
+        if (!ifc) return false;
+        if (ifc.config && ifc.config.disabled === true) return false;
+        return Boolean(ifc.up === true || (typeof ifc.ifname === 'string' && ifc.ifname.length > 0));
+      });
+      const radioUp = Boolean(radio.up === true && !radio.disabled && (ifaces.length === 0 || activeIface));
+      if (!radioUp) return;
+
+      const freq = Number(radio.frequency || (ifaces.find(i => i && i.frequency)?.frequency) || 0);
+      const cfgBand = String((radio.config && radio.config.band) || '').toLowerCase();
+      const htmode = String((radio.config && radio.config.htmode) || '').toLowerCase();
+
+      if (cfgBand.includes('5g') || cfgBand === '5' || htmode.includes('5g') || (freq >= 5000 && freq < 5925)) {
+        has5 = true;
+      } else if (cfgBand.includes('2.4') || cfgBand.includes('2g') || cfgBand === '2' || (freq >= 2400 && freq < 2500)) {
+        has24 = true;
+      }
+    });
+    return { has24, has5 };
+  }
+
+  function buildHuaweiSignalSvg(rsrpVal, ratShortText) {
+    let activeBars = 4;
+    if (rsrpVal !== null && rsrpVal !== undefined && !Number.isNaN(rsrpVal)) {
+      if (rsrpVal >= -85) activeBars = 5;
+      else if (rsrpVal >= -95) activeBars = 4;
+      else if (rsrpVal >= -105) activeBars = 3;
+      else if (rsrpVal >= -115) activeBars = 2;
+      else activeBars = 1;
+    }
+    const bars = [
+      { x: 18, y: 31, h: 7 },
+      { x: 24, y: 26, h: 12 },
+      { x: 30, y: 21, h: 17 },
+      { x: 36, y: 15, h: 23 },
+      { x: 42, y: 9,  h: 29 }
+    ];
+    let rects = '';
+    bars.forEach((b, idx) => {
+      const fill = idx < activeBars ? '#4ce5b6' : '#334155';
+      rects += `<rect x="${b.x}" y="${b.y}" width="4.2" height="${b.h}" rx="2.1" fill="${fill}"/>`;
+    });
+    const label = escapeHtml((ratShortText || '4G').slice(0, 4));
+    return `<svg viewBox="0 0 52 44">
+      <text x="1" y="18" fill="#4ce5b6" font-size="11.5" font-weight="800" font-family="sans-serif">${label}</text>
+      ${rects}
+    </svg>`;
+  }
+
+  function buildWanGlobeSvg(hasInternet) {
+    const col = hasInternet ? '#8e9299' : '#ff4d4f';
+    return `<svg viewBox="0 0 52 44">
+      <circle cx="26" cy="22" r="16" stroke="${col}" stroke-width="2.6" fill="none"/>
+      <line x1="10" y1="22" x2="42" y2="22" stroke="${col}" stroke-width="2.4"/>
+      <path d="M26 6a22 22 0 0 1 6 16 22 22 0 0 1-6 16 22 22 0 0 1-6-16 22 22 0 0 1 6-16z" stroke="${col}" stroke-width="2.4" fill="none"/>
+    </svg>`;
+  }
+
+  function syncOverviewTopology(hasInternet, clientCount, wifiBandState) {
+    const srcIcon = document.getElementById('topo-src-icon');
+    const srcSub = document.getElementById('topo-src-sub');
+    const l1 = document.getElementById('topo-link-1');
+    const l2 = document.getElementById('topo-link-2');
+    const l1Lbl = document.getElementById('topo-link1-lbl');
+    const l2Lbl = document.getElementById('topo-link2-lbl');
+    const b1 = document.getElementById('topo-badge-1');
+    const b2 = document.getElementById('topo-badge-2');
+    const cliNum = document.getElementById('topo-cli-num');
+    if (!srcIcon || !srcSub) return;
+
+    const modemAuthed = Boolean(typeof huaweiConnected !== 'undefined' && huaweiConnected && typeof lastModemSample !== 'undefined' && lastModemSample);
+    if (modemAuthed) {
+      const ratRaw = String(lastModemSample.rat || '').trim();
+      let ratShort = '4G';
+      if (ratRaw.includes('+') || ratRaw.toUpperCase().includes('CA')) ratShort = '4G+';
+      else if (ratRaw.includes('5G')) ratShort = '5G';
+      else if (ratRaw.includes('3G')) ratShort = '3G';
+      else if (ratRaw.includes('2G')) ratShort = '2G';
+      else if (ratRaw.toUpperCase().startsWith('LTE')) ratShort = '4G';
+      else if (ratRaw) ratShort = ratRaw;
+
+      srcIcon.innerHTML = buildHuaweiSignalSvg(lastModemSample.rsrp, ratShort);
+      srcSub.textContent = lastModemSample.operator || 'Модем';
+      if (l1Lbl) l1Lbl.innerHTML = hasInternet ? 'Модем<br>Интернет' : 'Модем<br>Нет сети';
+    } else {
+      srcIcon.innerHTML = buildWanGlobeSvg(hasInternet);
+      srcSub.textContent = 'WAN';
+      if (l1Lbl) l1Lbl.innerHTML = hasInternet ? 'WAN<br>Интернет' : 'WAN<br>Нет сети';
+    }
+
+    if (l2Lbl) {
+      const st = (wifiBandState && typeof wifiBandState === 'object') ? wifiBandState : { has24: false, has5: false };
+      const col24 = st.has24 ? '#4ce5b6' : '#ff4d4f';
+      const col5  = st.has5  ? '#4ce5b6' : '#ff4d4f';
+      l2Lbl.innerHTML = `<span style="color:${col24};font-weight:700;">2.4 ГГц</span><br><span style="color:${col5};font-weight:700;">5 ГГц</span>`;
+    }
+
+    const checkSvg = '<svg viewBox="0 0 12 12"><polyline points="2.2 6.2 4.8 8.8 9.8 3.4"/></svg>';
+    const crossSvg = '<svg viewBox="0 0 12 12"><line x1="3" y1="3" x2="9" y2="9"/><line x1="9" y1="3" x2="3" y2="9"/></svg>';
+
+    if (l1) {
+      l1.classList.toggle('up', Boolean(hasInternet));
+      l1.classList.toggle('down', !hasInternet);
+    }
+    if (b1) {
+      b1.innerHTML = hasInternet ? checkSvg : crossSvg;
+    }
+    if (l2) {
+      l2.classList.toggle('up', true);
+      l2.classList.toggle('down', false);
+    }
+    if (b2) {
+      b2.innerHTML = checkSvg;
+    }
+
+    const n = Math.max(0, parseInt(clientCount, 10) || 0);
+    if (cliNum) cliNum.textContent = String(n);
+  }
+
+  async function loadLuciMenuTree() {
+    if (menuLoading) return;
+    menuLoading = true;
+    const box = document.getElementById('luci-menu-tree');
+    if (box) box.innerHTML = '<div class="card">Чтение разделов меню с роутера...</div>';
+
+    const cmd = `
+      echo "===MENU_JSON==="
+      for f in /usr/share/luci/menu.d/*.json; do
+        [ -f "$f" ] && echo "FILE:$f" && cat "$f" && echo ""
+      done
+      echo "===I18N_RU==="
+      if command -v ucode >/dev/null 2>&1; then
+        ucode -e '
+          import * as fs from "fs";
+          function readLmo(path) {
+            let f = fs.open(path, "r");
+            if (!f) return;
+            let data = f.read("all");
+            f.close();
+            if (!data || length(data) < 4) return;
+            function u32(s, o) {
+              return (ord(s, o) << 24) | (ord(s, o+1) << 16) | (ord(s, o+2) << 8) | ord(s, o+3);
+            }
+            let len = length(data);
+            let idxOff = u32(data, len - 4);
+            if (idxOff <= 0 || idxOff >= len - 4) return;
+            for (let p = idxOff; p + 16 <= len - 4; p += 16) {
+              let keyHash = u32(data, p);
+              let offset  = u32(data, p + 8);
+              let lengthV = u32(data, p + 12);
+              if (offset >= 0 && offset + lengthV <= idxOff) {
+                let rawVal = substr(data, offset, lengthV);
+                let cleanVal = replace(rawVal, "\r", " ");
+                cleanVal = replace(cleanVal, "\n", " ");
+                printf("%08x\t%s\n", keyHash, cleanVal);
+              }
+            }
+          }
+          for (let dir in ["/usr/lib/lua/luci/i18n", "/usr/share/luci/i18n"]) {
+            let list = fs.lsdir(dir);
+            if (list) {
+              for (let fn in list) {
+                if (match(fn, /\.ru\.lmo$/)) readLmo(dir + "/" + fn);
+              }
+            }
+          }
+        ' 2>/dev/null
+      fi
+    `;
+
+    const res = await callSsh(cmd);
+    if (!res.ok) {
+      menuLoading = false;
+      if (box) box.innerHTML = `<div class="error-banner">Ошибка чтения меню: ${escapeHtml(res.error)}</div>`;
+      return;
+    }
+
+    const raw = res.output || '';
+    const splitParts = raw.split('===I18N_RU===');
+    const menuRaw = (splitParts[0] || '').replace('===MENU_JSON===', '');
+    const i18nRaw = splitParts[1] || '';
+
+    function luciLmoHash(str) {
+      const bytes = new TextEncoder().encode(str);
+      let len = bytes.length;
+      if (len <= 0) return 0;
+      let hash = len >>> 0;
+      const rem = len & 3;
+      const nblocks = len >>> 2;
+      let i = 0;
+      for (let b = 0; b < nblocks; b++) {
+        hash = (hash + (bytes[i] | (bytes[i + 1] << 8))) >>> 0;
+        const tmp = (((bytes[i + 2] | (bytes[i + 3] << 8)) << 11) ^ hash) >>> 0;
+        hash = ((hash << 16) ^ tmp) >>> 0;
+        hash = (hash + (hash >>> 11)) >>> 0;
+        i += 4;
+      }
+      if (rem === 3) {
+        hash = (hash + (bytes[i] | (bytes[i + 1] << 8))) >>> 0;
+        hash = (hash ^ (hash << 16)) >>> 0;
+        hash = (hash ^ (bytes[i + 2] << 18)) >>> 0;
+        hash = (hash + (hash >>> 11)) >>> 0;
+      } else if (rem === 2) {
+        hash = (hash + (bytes[i] | (bytes[i + 1] << 8))) >>> 0;
+        hash = (hash ^ (hash << 11)) >>> 0;
+        hash = (hash + (hash >>> 17)) >>> 0;
+      } else if (rem === 1) {
+        hash = (hash + bytes[i]) >>> 0;
+        hash = (hash ^ (hash << 10)) >>> 0;
+        hash = (hash + (hash >>> 1)) >>> 0;
+      }
+      hash = (hash ^ (hash << 3)) >>> 0;
+      hash = (hash + (hash >>> 5)) >>> 0;
+      hash = (hash ^ (hash << 4)) >>> 0;
+      hash = (hash + (hash >>> 17)) >>> 0;
+      hash = (hash ^ (hash << 25)) >>> 0;
+      hash = (hash + (hash >>> 6)) >>> 0;
+      return hash >>> 0;
+    }
+
+    const lmoMap = new Map();
+    i18nRaw.split('\n').forEach(line => {
+      const tab = line.indexOf('\t');
+      if (tab === -1) return;
+      const hex = line.slice(0, tab).trim().toLowerCase();
+      const val = line.slice(tab + 1).trim();
+      if (hex && val) lmoMap.set(hex, val);
+    });
+
+    function translateLuci(rawTitle, fallback) {
+      const src = rawTitle || fallback || '';
+      if (!src) return '';
+      const h = luciLmoHash(src).toString(16).padStart(8, '0');
+      return lmoMap.get(h) || src;
+    }
+
+    const sections = {};
+    const allRoutes = new Set();
+
+    const blocks = menuRaw.split('FILE:');
+    blocks.forEach(block => {
+      const nl = block.indexOf('\n');
+      if (nl === -1) return;
+      const jsonStr = block.slice(nl + 1).trim();
+      try {
+        const obj = JSON.parse(jsonStr);
+        Object.keys(obj).forEach(route => {
+          const cleanRoute = route.replace(/^\/+|\/+$/g, '');
+          if (!cleanRoute.startsWith('admin/')) return;
+          allRoutes.add(cleanRoute);
+        });
+      } catch (e) {}
+    });
+
+    function hasValidAction(entry) {
+      if (!entry || typeof entry !== 'object') return false;
+      if (entry.action && typeof entry.action === 'object') {
+        const t = entry.action.type;
+        if (t === 'alias' && entry.action.path) {
+          const target = String(entry.action.path).replace(/^\/+|\/+$/g, '');
+          return allRoutes.has(target);
+        }
+        return Boolean(t);
+      }
+      return true;
+    }
+
+    const seenRoutes = new Set();
+
+    blocks.forEach(block => {
+      const nl = block.indexOf('\n');
+      if (nl === -1) return;
+      const jsonStr = block.slice(nl + 1).trim();
+      try {
+        const obj = JSON.parse(jsonStr);
+        Object.keys(obj).forEach(route => {
+          const cleanRoute = route.replace(/^\/+|\/+$/g, '');
+          if (!cleanRoute.startsWith('admin/')) return;
+          const parts = cleanRoute.split('/');
+          const entry = obj[route] || {};
+          if (parts.length === 2) {
+            const secKey = parts[1];
+            if (!sections[secKey]) {
+              sections[secKey] = {
+                title: translateLuci(entry.title, secKey),
+                order: entry.order || 50,
+                items: [],
+                seenTitles: new Set()
+              };
+            } else if (entry.title) {
+              sections[secKey].title = translateLuci(entry.title, secKey);
+              if (entry.order) sections[secKey].order = entry.order;
+            }
+          } else if (parts.length === 3) {
+            const secKey = parts[1];
+            const slug = parts[2];
+            if (!entry.title) return;
+            if (!hasValidAction(entry)) return;
+
+            if (slug === 'switch') return;
+            if (secKey === 'status' && slug === 'iptables') return;
+
+            const targetRoute = cleanRoute;
+            const normKey = `${secKey}/${slug}`.toLowerCase();
+            if (seenRoutes.has(normKey)) return;
+
+            const localizedTitle = translateLuci(entry.title, slug);
+            const normTitle = localizedTitle.trim().toLowerCase();
+
+            if (!sections[secKey]) {
+              sections[secKey] = {
+                title: translateLuci(secKey.charAt(0).toUpperCase() + secKey.slice(1), secKey),
+                order: 50,
+                items: [],
+                seenTitles: new Set()
+              };
+            }
+            if (sections[secKey].seenTitles.has(normTitle)) return;
+
+            seenRoutes.add(normKey);
+            sections[secKey].seenTitles.add(normTitle);
+            sections[secKey].items.push({
+              slug,
+              title: localizedTitle,
+              order: entry.order || 99,
+              route: targetRoute
+            });
+          }
+        });
+      } catch (e) {}
+    });
+
+    const sortedSections = Object.keys(sections)
+      .map(k => sections[k])
+      .filter(s => s.items.length > 0)
+      .sort((a, b) => a.order - b.order);
+
+    if (!sortedSections.length) {
+      menuLoading = false;
+      if (box) box.innerHTML = '<div class="card">Пункты меню не найдены.</div>';
+      return;
+    }
+
+    let outHtml = '';
+    sortedSections.forEach(sec => {
+      sec.items.sort((a, b) => a.order - b.order);
+      outHtml += `<div class="menu-section-card collapsed">` +
+                 `<div class="menu-acc-header" onclick="toggleDrawerSection(this)">` +
+                   `<div class="menu-section-title">${escapeHtml(sec.title)}</div>` +
+                   `<span class="menu-acc-arrow">›</span>` +
+                 `</div>` +
+                 `<div class="menu-acc-body">`;
+      sec.items.forEach(item => {
+        const luciUrl = `/cgi-bin/luci/${item.route}`;
+        outHtml += `
+          <div class="menu-link-item" onclick="closeDrawer(); openLuciPage('${luciUrl}', '${escapeHtml(item.title)}')">
+            <div class="menu-link-title">${escapeHtml(item.title)}</div>
+          </div>
+        `;
+      });
+      outHtml += `</div></div>`;
+    });
+    outHtml += `
+      <div class="menu-link-item top-level" onclick="closeDrawer(); openAppSettings()">
+        <div class="menu-link-title">Настройки приложения</div>
+        <span class="menu-link-arrow">›</span>
+      </div>
+      <div class="menu-link-item top-level" onclick="closeDrawer(); openAboutPage()">
+        <div class="menu-link-title">О приложении</div>
+        <span class="menu-link-arrow">›</span>
+      </div>
+      <div class="menu-link-item top-level" style="border-bottom:none;" onclick="closeDrawer(); logout()">
+        <div class="menu-link-title" style="color:#ff6b6b;">Выход</div>
+        <span class="menu-link-arrow" style="color:#ff6b6b;">›</span>
+      </div>
+    `;
+
+    window.__luciMenuSections = sortedSections;
+    menuLoadedOnce = true;
+    menuLoading = false;
+    if (box) box.innerHTML = outHtml;
+    if (typeof renderHomeShortcutsSettings === 'function') {
+      renderHomeShortcutsSettings();
+    }
+  }
+
+  async function loadServices() {
+    const box = document.getElementById('services-list');
+    box.innerHTML = '<div class="card">Чтение расширений из раздела «Сервисы»...</div>';
+
+    const cmd = `
+      echo "===MENU==="
+      for f in /usr/share/luci/menu.d/*.json; do
+        [ -f "$f" ] && echo "FILE:$f" && cat "$f" && echo ""
+      done
+      echo "===INIT==="
+      ls -1 /etc/init.d/ 2>/dev/null
+    `;
+    const res = await callSsh(cmd);
+    if (!res.ok) {
+      box.innerHTML = `<div class="error-banner">Ошибка SSH при чтении сервисов: ${escapeHtml(res.error)}</div>`;
+      return;
+    }
+
+    const raw = res.output || '';
+    const parts = raw.split('===INIT===');
+    const menuPart = (parts[0] || '').replace('===MENU===', '');
+    const initList = (parts[1] || '').split('\n').map(s => s.trim()).filter(Boolean);
+
+    const services = [];
+    const seenPaths = new Set();
+
+    const fileBlocks = menuPart.split('FILE:');
+    fileBlocks.forEach(block => {
+      const nl = block.indexOf('\n');
+      if (nl === -1) return;
+      const jsonStr = block.slice(nl + 1).trim();
+      try {
+        const obj = JSON.parse(jsonStr);
+        Object.keys(obj).forEach(route => {
+          if (route.startsWith('admin/services/')) {
+            const segments = route.split('/');
+            if (segments.length === 3 && !seenPaths.has(route)) {
+              seenPaths.add(route);
+              const slug = segments[2];
+              const title = obj[route].title || slug;
+              const matchedInit = initList.find(s => s === slug || s.includes(slug) || slug.includes(s)) || '';
+              services.push({
+                slug,
+                title,
+                route,
+                initScript: matchedInit
+              });
+            }
+          }
+        });
+      } catch (e) {}
+    });
+
+    if (!services.length) {
+      box.innerHTML = '<div class="card">Расширения во вкладке «Сервисы» не обнаружены.</div>';
+      return;
+    }
+
+    let html = '';
+    services.forEach(srv => {
+      const luciUrl = `/cgi-bin/luci/${srv.route}`;
+      html += `
+        <div class="service-card">
+          <div class="service-head">
+            <div class="service-name">${escapeHtml(srv.title)}</div>
+            <span class="badge badge-up">${escapeHtml(srv.slug)}</span>
+          </div>
+          <div class="service-path">Раздел: ${escapeHtml(srv.route)}</div>
+          <div class="service-actions">
+            <button class="btn btn-sm btn-primary" style="margin-top:0;" onclick="openLuciPage('${luciUrl}', '${escapeHtml(srv.title)}')">Открыть</button>
+            ${srv.initScript ? `
+              <button class="btn btn-sm btn-accent-soft" onclick="controlInit('${srv.initScript}', 'restart')">Рестарт</button>
+              <button class="btn btn-sm btn-dark" onclick="controlInit('${srv.initScript}', 'start')">Старт</button>
+              <button class="btn btn-sm btn-danger-soft" onclick="controlInit('${srv.initScript}', 'stop')">Стоп</button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    });
+    box.innerHTML = html;
+  }
+
+  async function controlInit(scriptName, action) {
+    const res = await callSsh(`/etc/init.d/${scriptName} ${action}`);
+    if (res.ok) {
+      alert(`Сервис ${scriptName}: команда "${action}" выполнена.\n${res.output || ''}`);
+    } else {
+      alert(`Ошибка: ${res.error}`);
+    }
+  }
+
+  function openLuciPage(path, title = 'Панель LuCI') {
+    const fullUrl = state.url + path;
+    AndroidBridge.openLuci(fullUrl, title, state.user, state.pass, state.activeTab || 'overview');
+  }
+
+  async function loadClients() {
+    const box = document.getElementById('clients-list');
+    const cnt = document.getElementById('clients-count');
+    const res = await callSsh('cat /tmp/dhcp.leases 2>/dev/null');
+    if (!res.ok || !res.output) {
+      cnt.textContent = '0';
+      box.textContent = 'Активные DHCP-клиенты не найдены';
+      return;
+    }
+    const lines = res.output.split('\n').filter(Boolean);
+    cnt.textContent = String(lines.length);
+    let html = '';
+    lines.forEach(line => {
+      const parts = line.split(/\s+/);
+      const mac = parts[1] || '';
+      const ip = parts[2] || '';
+      const host = (parts[3] && parts[3] !== '*') ? parts[3] : 'Устройство без имени';
+      html += `
+        <div class="stat-row">
+          <div style="min-width:0;">
+            <div style="font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(host)}</div>
+            <div style="font-size:12px; color:#cbd5e1;">${escapeHtml(mac)}</div>
+          </div>
+          <span class="badge badge-up">${escapeHtml(ip)}</span>
+        </div>
+      `;
+    });
+    box.innerHTML = html || 'Нет подключённых клиентов';
+  }
+
+  async function loadLogs() {
+    const box = document.getElementById('syslog-box');
+    box.textContent = 'Чтение системного журнала...';
+    const res = await callSsh('logread | tail -n 60');
+    box.textContent = res.ok ? (res.output || 'Журнал пуст') : ('Ошибка: ' + res.error);
+  }
+
+  async function sendTermCmd() {
+    const inp = document.getElementById('term-input');
+    const cmd = inp.value.trim();
+    if (!cmd) return;
+    inp.value = '';
+    await runQuickCmd(cmd);
+  }
+
+  async function runQuickCmd(cmd) {
+    const out = document.getElementById('term-output');
+    out.textContent += `\n# ${cmd}\nВыполнение...\n`;
+    out.scrollTop = out.scrollHeight;
+    const res = await callSsh(cmd);
+    if (res.ok) {
+      out.textContent += (res.output || '(пустой вывод)') + '\n';
+    } else {
+      out.textContent += `[Ошибка]: ${res.error}\n`;
+    }
+    out.scrollTop = out.scrollHeight;
+  }
+
+  function clearTerm() {
+    document.getElementById('term-output').textContent = '';
+  }
+
+  async function rebootRouter() {
+    if (!confirm('Перезагрузить роутер сейчас?')) return;
+    await callUbus('system', 'reboot', {});
+    alert('Команда перезагрузки отправлена.');
+  }
+
+  function formatUptime(sec) {
+    const d = Math.floor(sec / 86400);
+    const h = Math.floor((sec % 86400) / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    return (d > 0 ? d + 'д ' : '') + h + 'ч ' + m + 'м';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  const LOGIN_MODEM_KEY = 'openwrt_login_modem_mode_v1';
+  let loginModemMode = 'none'; // 'none' | 'huawei' | 'openwrt'
+
+  function isModemTabEnabled() {
+    return loginModemMode === 'huawei' || loginModemMode === 'openwrt';
+  }
+
+  function applyModemNavVisibility() {
+    const navModem = document.getElementById('nav-modem');
+    const bottomNav = document.querySelector('.bottom-nav');
+    const enabled = isModemTabEnabled();
+    if (navModem) {
+      navModem.style.display = enabled ? '' : 'none';
+      if (!enabled && navModem.classList.contains('active')) {
+        navModem.classList.remove('active');
+      }
+    }
+    if (bottomNav) {
+      bottomNav.style.gridTemplateColumns = enabled ? 'repeat(5, 1fr)' : 'repeat(4, 1fr)';
+    }
+    try {
+      if (window.AndroidBridge && typeof AndroidBridge.setModemTabVisible === 'function') {
+        AndroidBridge.setModemTabVisible(Boolean(enabled));
+      }
+    } catch (_) {}
+  }
+
+  let pendingOpenWrtLogin = null;
+
+  function showLoginStep(step) {
+    const s1 = document.getElementById('login-step-1');
+    const s2 = document.getElementById('login-step-2');
+    const errBox = document.getElementById('login-error');
+    if (errBox) errBox.classList.add('hidden');
+    if (step === 2) {
+      s1?.classList.add('hidden');
+      s2?.classList.remove('hidden');
+    } else {
+      s2?.classList.add('hidden');
+      s1?.classList.remove('hidden');
+    }
+  }
+
+  window.backToLoginStep1 = function() {
+    pendingOpenWrtLogin = null;
+    showLoginStep(1);
+    syncLoginModemUI(loginModemMode);
+  };
+
+  function syncLoginModemUI(mode) {
+    loginModemMode = (mode === 'huawei' || mode === 'openwrt') ? mode : 'none';
+    ['none', 'huawei', 'openwrt'].forEach(m => {
+      document.getElementById('login-mode-' + m)?.classList.toggle('active', m === loginModemMode);
+    });
+    const btnLogin = document.getElementById('btn-login');
+    if (btnLogin && !btnLogin.disabled) {
+      btnLogin.textContent = loginModemMode === 'huawei' ? 'Далее' : 'Подключиться';
+    }
+    applyModemNavVisibility();
+  }
+
+  window.setLoginModemMode = function(mode) {
+    syncLoginModemUI(mode);
+    try {
+      localStorage.setItem(LOGIN_MODEM_KEY, loginModemMode);
+    } catch (_) {}
+  };
+
+  function applyLoginModemSelectionBeforeConnect() {
+    const mode = loginModemMode;
+    try {
+      localStorage.setItem(LOGIN_MODEM_KEY, mode);
+    } catch (_) {}
+    applyModemNavVisibility();
+
+    if (mode === 'none') {
+      if (typeof stopModemAutoPoll === 'function') stopModemAutoPoll();
+      huaweiConnected = false;
+      huaweiLoggedOut = true;
+      lastHuaweiConnLabel = '';
+      if (typeof clearModemTelemetryUI === 'function') clearModemTelemetryUI();
+      if (typeof saveModemPrefs === 'function') saveModemPrefs();
+      return;
+    }
+
+    if (mode === 'huawei') {
+      const hIpInput = document.getElementById('huawei-ip');
+      const hPassInput = document.getElementById('huawei-pass');
+      const lIpVal = (document.getElementById('login-huawei-ip')?.value || '').trim();
+      const lPassVal = document.getElementById('login-huawei-pass')?.value || '';
+      if (hIpInput && lIpVal) hIpInput.value = lIpVal;
+      if (hPassInput && lPassVal.length > 0) hPassInput.value = lPassVal;
+      modemSourceMode = 'huawei';
+      huaweiLoggedOut = false;
+      if (typeof saveModemPrefs === 'function') saveModemPrefs();
+      if (typeof applyModemSourceUI === 'function') applyModemSourceUI();
+      return;
+    }
+
+    if (mode === 'openwrt') {
+      if (typeof stopModemAutoPoll === 'function') stopModemAutoPoll();
+      huaweiConnected = false;
+      modemSourceMode = 'openwrt';
+      if (typeof saveModemPrefs === 'function') saveModemPrefs();
+      if (typeof applyModemSourceUI === 'function') applyModemSourceUI();
+    }
+  }
+
+  (function initApp() {
+    try {
+      const savedMode = localStorage.getItem(LOGIN_MODEM_KEY);
+      if (savedMode === 'huawei' || savedMode === 'openwrt' || savedMode === 'none') {
+        loginModemMode = savedMode;
+      } else {
+        const mPref = JSON.parse(localStorage.getItem('openwrt_huawei_modem_v1') || 'null');
+        if (mPref && mPref.sourceMode === 'openwrt') loginModemMode = 'openwrt';
+        else if (mPref && mPref.sourceMode === 'huawei' && !mPref.loggedOut) loginModemMode = 'huawei';
+        else loginModemMode = 'none';
+      }
+    } catch (_) {
+      loginModemMode = 'none';
+    }
+    syncLoginModemUI(loginModemMode);
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && saved.url && saved.pass !== undefined) {
+        document.getElementById('inp-url').value = saved.url;
+        document.getElementById('inp-user').value = saved.user || 'root';
+        document.getElementById('inp-pass').value = saved.pass;
+        document.getElementById('inp-ssh').value = saved.sshPort || 22;
+        enterApp(saved.url, saved.user || 'root', saved.pass, saved.sshPort || 22, '');
+        return;
+      }
+      const urlInp = document.getElementById('inp-url');
+      if (urlInp && !urlInp.dataset.userEdited && window.AndroidBridge && typeof AndroidBridge.getDefaultGatewayUrl === 'function') {
+        const gwUrl = String(AndroidBridge.getDefaultGatewayUrl() || '').trim();
+        if (gwUrl) {
+          urlInp.value = gwUrl;
+        }
+      }
+      if (urlInp) {
+        urlInp.addEventListener('input', function() {
+          urlInp.dataset.userEdited = '1';
+        });
+      }
+    } catch (e) {}
+    document.getElementById('login-screen').classList.remove('hidden');
+  })();
+  const MODEM_PREF_KEY = 'openwrt_huawei_modem_v1';
+
+  const PLMN_MAP = {
+    // Россия (MCC 250)
+    '25001': 'МТС', '25002': 'МегаФон', '25003': 'НСС / Ростелеком',
+    '25006': 'СМАРТС', '25007': 'СМАРТС', '25008': 'Вайнах Телеком',
+    '25009': 'Скай Линк', '25010': 'Донтелеком', '25011': 'Yota',
+    '25012': 'Ростелеком', '25013': 'МегаФон', '25014': 'МегаФон',
+    '25016': 'НТК', '25017': 'Уралсвязьинформ', '25018': 'Основа Телеком',
+    '25019': 'INDIGO', '25020': 'Tele2', '25023': 'Thuraya',
+    '25025': 'А-Мобайл', '25026': 'ОМС', '25027': 'Летай',
+    '25028': 'Билайн', '25029': 'Iridium', '25030': 'Остелеком',
+    '25032': 'Win Mobile', '25034': 'Крымтелеком', '25035': 'Мотив',
+    '25037': 'Кодотел', '25038': 'Ростелеком', '25039': 'Ростелеком',
+    '25042': 'МТТ', '25044': 'КантриКом', '25050': 'СберМобайл',
+    '25054': 'Таттелеком', '25060': 'Волна мобайл', '25062': 'Т-Мобайл',
+    '25092': 'МегаФон', '25093': 'МегаФон', '25099': 'Билайн',
+
+    // Беларусь, Казахстан, Украина, Армения, Грузия, Азербайджан, Молдова, Средняя Азия
+    '25701': 'A1 BY', '25702': 'МТС BY', '25704': 'life:) BY',
+    '40101': 'Beeline KZ', '40102': 'Kcell KZ', '40107': 'Activ / Kcell KZ',
+    '40177': 'Tele2 / Altel KZ',
+    '25501': 'Vodafone UA', '25502': 'Kyivstar', '25503': 'Kyivstar',
+    '25506': 'lifecell UA', '25507': '3Mob UA',
+    '28301': 'Beeline AM', '28305': 'VivaCell-MTS AM', '28310': 'Ucom AM',
+    '28201': 'Geocell GE', '28202': 'MagtiCom GE', '28204': 'Cellfie GE',
+    '40001': 'Azercell AZ', '40002': 'Bakcell AZ', '40004': 'Nar AZ',
+    '25901': 'Orange MD', '25902': 'Moldcell MD',
+    '43404': 'Ucell UZ', '43405': 'Umobile UZ', '43407': 'Beeline UZ',
+
+    // Европа
+    '26201': 'Telekom DE', '26202': 'Vodafone DE', '26203': 'O2 DE', '26207': 'O2 DE',
+    '23410': 'O2 UK', '23415': 'Vodafone UK', '23420': 'Three UK', '23430': 'EE UK',
+    '20801': 'Orange FR', '20810': 'SFR FR', '20815': 'Free FR', '20820': 'Bouygues FR',
+    '22201': 'TIM IT', '22210': 'Vodafone IT', '22288': 'WINDTRE IT',
+    '21401': 'Vodafone ES', '21403': 'Orange ES', '21407': 'Movistar ES',
+    '20404': 'Vodafone NL', '20408': 'KPN NL', '20416': 'T-Mobile / Odido NL',
+    '20601': 'Proximus BE', '20610': 'Mobistar / Orange BE', '20620': 'Base BE',
+    '23201': 'A1 AT', '23203': 'Magenta AT', '23205': 'Drei AT',
+    '22801': 'Swisscom CH', '22802': 'Sunrise CH', '22803': 'Salt CH',
+    '24001': 'Telia SE', '24002': 'Tre SE', '24007': 'Tele2 SE', '24008': 'Telenor SE',
+    '24201': 'Telenor NO', '24202': 'Telia NO',
+    '24405': 'Elisa FI', '24412': 'DNA FI', '24491': 'Telia FI',
+    '23801': 'TDC DK', '23802': 'Telenor DK', '23806': '3 DK',
+    '26001': 'Plus PL', '26002': 'T-Mobile PL', '26003': 'Orange PL', '26006': 'Play PL',
+    '23001': 'T-Mobile CZ', '23002': 'O2 CZ', '23003': 'Vodafone CZ',
+    '21601': 'Telenor / Yettel HU', '21630': 'Telekom HU', '21670': 'Vodafone HU',
+    '22601': 'Vodafone RO', '22603': 'Orange RO', '22605': 'Digi.Mobil RO',
+    '28401': 'A1 BG', '28403': 'Vivacom BG', '28405': 'Yettel BG',
+    '20201': 'Cosmote GR', '20205': 'Vodafone GR', '20210': 'Wind / Nova GR',
+    '28601': 'Turkcell TR', '28602': 'Vodafone TR', '28603': 'Türk Telekom TR',
+    '25000': 'Оператор РФ',
+
+    // США, Канада, Азия, Ближний Восток, Океания
+    '310260': 'T-Mobile US', '310410': 'AT&T US', '311480': 'Verizon US',
+    '302220': 'Telus CA', '302370': 'Freedom CA', '302610': 'Bell CA', '302720': 'Rogers CA',
+    '46000': 'China Mobile', '46001': 'China Unicom', '46011': 'China Telecom',
+    '45400': 'CSL HK', '45403': '3 HK', '45416': 'PCCW / HKT HK',
+    '44010': 'NTT Docomo JP', '44020': 'SoftBank JP', '44170': 'KDDI au JP',
+    '45005': 'SK Telecom KR', '45008': 'KT KR', '45006': 'LG U+ KR',
+    '40445': 'Airtel IN', '405854': 'Jio IN', '40410': 'AirTel IN',
+    '42402': 'e& (Etisalat) AE', '42403': 'du AE',
+    '42001': 'STC SA', '42003': 'Mobily SA', '42004': 'Zain SA',
+    '50501': 'Telstra AU', '50502': 'Optus AU', '50503': 'Vodafone AU',
+    '53001': 'Spark NZ', '53005': 'Vodafone / One NZ'
+  };
+
+  function resolveOperatorName(plmnObj) {
+    const rawFull = String((plmnObj && plmnObj.FullName) || '').trim();
+    const rawShort = String((plmnObj && plmnObj.ShortName) || '').trim();
+    const numericCode = String((plmnObj && plmnObj.Numeric) || '').trim();
+
+    const isNumericOnly = (s) => /^\d{5,6}$/.test(s);
+    if (numericCode && PLMN_MAP[numericCode]) return PLMN_MAP[numericCode];
+    if (rawFull && !isNumericOnly(rawFull)) return rawFull;
+    if (rawShort && !isNumericOnly(rawShort)) return rawShort;
+    if (rawFull && PLMN_MAP[rawFull]) return PLMN_MAP[rawFull];
+    if (rawShort && PLMN_MAP[rawShort]) return PLMN_MAP[rawShort];
+    return rawFull || rawShort || numericCode || '';
+  }
+
+  const LTE_BAND_TABLE = {
+    1: ['2100', 'FDD', 2110.0, 0, 599],
+    2: ['1900 PCS', 'FDD', 1930.0, 600, 1199],
+    3: ['1800', 'FDD', 1805.0, 1200, 1949],
+    4: ['AWS-1', 'FDD', 2110.0, 1950, 2399],
+    5: ['850', 'FDD', 869.0, 2400, 2649],
+    7: ['2600', 'FDD', 2620.0, 2750, 3449],
+    8: ['900', 'FDD', 925.0, 3450, 3799],
+    20: ['800', 'FDD', 791.0, 6150, 6449],
+    28: ['700 APT', 'FDD', 758.0, 9210, 9659],
+    31: ['450', 'FDD', 462.5, 9870, 9919],
+    32: ['1500 L', 'SDL', 1452.0, 9920, 10359],
+    38: ['2600', 'TDD', 2570.0, 37750, 38249],
+    39: ['1900+', 'TDD', 1880.0, 38250, 38649],
+    40: ['2300', 'TDD', 2300.0, 38650, 39649],
+    41: ['2500', 'TDD', 2496.0, 39650, 41589],
+    42: ['3500', 'TDD', 3400.0, 41590, 43589],
+    43: ['3700', 'TDD', 3600.0, 43590, 45589],
+    66: ['AWS-3', 'FDD', 2110.0, 66436, 67335],
+    71: ['600', 'FDD', 617.0, 68586, 68935]
+  };
+
+  const REGION_BANDS = new Set([1, 3, 5, 7, 8, 20, 38, 40, 41]);
+
+  const BAND_FREQ_MAP = {
+    1: '2100', 2: '1900PCS', 3: '1800+', 4: 'AWS-1', 5: '850',
+    7: '2600', 8: '900', 12: '700a', 13: '700c', 17: '700b',
+    18: '850Lower', 19: '850Upper', 20: '800DD', 25: '1900+',
+    26: '850+', 28: '700APT', 31: '450', 32: 'L-band',
+    38: 'TDD2600', 39: 'TDD1900+', 40: 'TDD2300', 41: 'TDD2500',
+    42: 'TDD3500', 43: 'TDD3700', 66: 'AWS-3', 71: '600'
+  };
+
+  const NETWORK_TYPE_EX_RAT = {
+    0: 'none',
+    1: '2g', 2: '2g', 3: '2g',
+    41: '3g', 42: '3g', 43: '3g', 44: '3g', 45: '3g', 46: '3g',
+    61: '3g', 62: '3g', 63: '3g', 64: '3g', 65: '3g',
+    101: 'lte',
+    1011: 'lte_ca'
+  };
+
+  const RAT_LABELS = {
+    none: 'Нет сети',
+    '2g': '2G',
+    '3g': '3G',
+    lte: '4G',
+    lte_ca: '4G+',
+    nr_nsa: '5G NSA',
+    nr_sa: '5G SA',
+    '': '4G'
+  };
+
+  const HEALTH_CURVES = {
+    rsrp: [[-125.0, 0.0], [-100.0, 50.0], [-90.0, 80.0], [-80.0, 100.0]],
+    sinr: [[-10.0, 0.0], [0.0, 40.0], [13.0, 75.0], [20.0, 100.0]]
+  };
+
+  let modemSourceMode = 'huawei';
+  let modemChartMetric = 'rsrp';
+  let modemTimer = null;
+  let modemPeaks = { sinr: null, rsrp: null, rsrq: null, rssi: null };
+  let modemHistory = { sinr: [], rsrp: [], rsrq: [], rssi: [] };
+  let modemCellKey = '';
+  let modemCellSamples = 0;
+  const MODEM_BANDS_STORAGE_KEY = 'openwrt_huawei_bands_history_v2';
+  let selectedBands = new Set(['ALL']);
+  let routerSupportedBands = [];
+  let routerMaxLteMaskHex = '7FFFFFFFFFFFFFFF';
+  let lastAppliedNetworkMode = '03';
+  let lastAppliedNetworkBand = '3FFFFFFF';
+  let lastKnownDeviceName = '';
+  let modemBandsInitializedForLogin = false;
+  let modemBandsFetching = false;
+
+  const HUAWEI_MODEL_BAND_PROFILES = {
+    'B636-336': [1, 3, 5, 7, 8, 20, 28, 32, 38, 40, 41, 42, 43],
+    'B636':     [1, 3, 5, 7, 8, 20, 28, 32, 38, 40, 41, 42, 43],
+    'B535-232': [1, 3, 7, 8, 20, 28, 32, 38],
+    'B535-333': [1, 3, 7, 8, 20, 28, 32, 38, 40],
+    'B535':     [1, 3, 7, 8, 20, 28, 32, 38],
+    'B818-263': [1, 3, 5, 7, 8, 20, 26, 28, 32, 38, 40, 41, 42, 43],
+    'B818':     [1, 3, 5, 7, 8, 20, 26, 28, 32, 38, 40, 41, 42, 43],
+    'B315s-22': [1, 3, 7, 8, 20, 38],
+    'B311-221': [1, 3, 7, 8, 20, 38],
+    'E5576-320':[1, 3, 7, 8, 20, 28, 38, 40],
+    'E8372h-320':[1, 3, 5, 7, 8, 20, 28, 38, 40, 41]
+  };
+
+  function getProfileBandsForDevice(devName) {
+    const clean = String(devName || '').trim().toUpperCase();
+    if (!clean) return [];
+    if (HUAWEI_MODEL_BAND_PROFILES[clean]) return [...HUAWEI_MODEL_BAND_PROFILES[clean]];
+    for (const key of Object.keys(HUAWEI_MODEL_BAND_PROFILES)) {
+      if (clean.startsWith(key)) return [...HUAWEI_MODEL_BAND_PROFILES[key]];
+    }
+    return [];
+  }
+
+  function getModemHistoryKey() {
+    const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+    const dev = String(lastKnownDeviceName || '').trim().toUpperCase();
+    return MODEM_BANDS_STORAGE_KEY + '_' + (dev || ip);
+  }
+
+  function loadSavedBandsFromMemory() {
+    try {
+      const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+      const raw = JSON.parse(
+        localStorage.getItem(getModemHistoryKey()) ||
+        localStorage.getItem(MODEM_BANDS_STORAGE_KEY + '_' + ip) ||
+        'null'
+      );
+      if (!raw || typeof raw !== 'object') return false;
+      if (Array.isArray(raw.supportedBands) && raw.supportedBands.length > 0) {
+        routerSupportedBands = [...new Set(
+          raw.supportedBands
+            .map(Number)
+            .filter(n => Number.isFinite(n) && n >= 1 && n <= 64)
+        )].sort((a, b) => a - b);
+      }
+      if (raw.maxLteMaskHex && typeof raw.maxLteMaskHex === 'string') {
+        routerMaxLteMaskHex = raw.maxLteMaskHex.trim().toUpperCase();
+      }
+      if (raw.networkMode) lastAppliedNetworkMode = String(raw.networkMode);
+      if (raw.networkBand) lastAppliedNetworkBand = String(raw.networkBand);
+      if (Array.isArray(raw.selectedBands) && raw.selectedBands.length > 0) {
+        selectedBands = new Set(raw.selectedBands.map(String));
+      } else {
+        selectedBands = new Set(['ALL']);
+      }
+      return routerSupportedBands.length > 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function saveBandsToMemory() {
+    try {
+      const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+      const payload = JSON.stringify({
+        deviceName: lastKnownDeviceName,
+        supportedBands: routerSupportedBands,
+        maxLteMaskHex: routerMaxLteMaskHex,
+        networkMode: lastAppliedNetworkMode,
+        networkBand: lastAppliedNetworkBand,
+        selectedBands: [...selectedBands]
+      });
+      localStorage.setItem(getModemHistoryKey(), payload);
+      localStorage.setItem(MODEM_BANDS_STORAGE_KEY + '_' + ip, payload);
+    } catch (_) {}
+  }
+
+  function clearSavedBandsMemory() {
+    // Keep discovered hardware bands in history; only reset per-login fetch flag
+    modemBandsInitializedForLogin = false;
+    modemBandsFetching = false;
+  }
+
+  function maskHexToBandList(hexRaw) {
+    const cleanHex = String(hexRaw || '').trim().replace(/^0x/i, '').toUpperCase();
+    if (!cleanHex || !/^[0-9A-F]+$/.test(cleanHex)) return [];
+    const found = [];
+    const padded = cleanHex.padStart(16, '0');
+    const hi = parseInt(padded.slice(0, 8), 16) >>> 0;
+    const lo = parseInt(padded.slice(8, 16), 16) >>> 0;
+    for (let bitIdx = 0; bitIdx < 32; bitIdx++) {
+      if (((lo >>> bitIdx) & 1) !== 0) found.push(bitIdx + 1);
+    }
+    for (let bitIdx = 0; bitIdx < 32; bitIdx++) {
+      if (((hi >>> bitIdx) & 1) !== 0) found.push(32 + bitIdx + 1);
+    }
+    return found.sort((a, b) => a - b);
+  }
+
+  function extractBandsFromNetModeListXml(xmlText) {
+    const out = new Set();
+    const xml = String(xmlText || '');
+    if (!xml) return [];
+    const listMatch = xml.match(/<LTEBandList>([\s\S]*?)<\/LTEBandList>/i);
+    const scopeText = listMatch ? listMatch[1] : xml;
+    const valRegex = /<Value>\s*([0-9A-Fa-f]{1,16})\s*<\/Value>/gi;
+    let m;
+    while ((m = valRegex.exec(scopeText)) !== null) {
+      const hex = m[1].trim().toUpperCase();
+      if (hex && hex !== '7FFFFFFFFFFFFFFF') {
+        maskHexToBandList(hex).forEach(b => out.add(b));
+      }
+    }
+    return [...out].sort((a, b) => a - b);
+  }
+
+  function computeLteBandHexFromSet(bandSet) {
+    if (!bandSet || bandSet.size === 0 || bandSet.has('ALL')) {
+      return routerMaxLteMaskHex || '7FFFFFFFFFFFFFFF';
+    }
+    let lo = 0 >>> 0;
+    let hi = 0 >>> 0;
+    bandSet.forEach(bStr => {
+      const bNum = parseInt(bStr, 10);
+      if (Number.isFinite(bNum) && bNum >= 1 && bNum <= 32) {
+        lo = (lo | (1 << (bNum - 1))) >>> 0;
+      } else if (Number.isFinite(bNum) && bNum >= 33 && bNum <= 64) {
+        hi = (hi | (1 << (bNum - 33))) >>> 0;
+      }
+    });
+    if (lo === 0 && hi === 0) return routerMaxLteMaskHex || '7FFFFFFFFFFFFFFF';
+    const hexStr = (hi.toString(16).padStart(8, '0') + lo.toString(16).padStart(8, '0')).replace(/^0+/, '').toUpperCase();
+    return hexStr || '7FFFFFFFFFFFFFFF';
+  }
+
+  function renderBandGridFromRouter() {
+    const grid = document.getElementById('modem-band-grid');
+    if (!grid) return;
+    if (!routerSupportedBands.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1; font-size:12.5px; color:#94a3b8; text-align:center; padding:8px 0;">Чтение поддерживаемых частот с роутера...</div>';
+      syncBandSelectionUI();
+      return;
+    }
+    const isAll = selectedBands.has('ALL') || selectedBands.size === 0;
+    let html = `<button type="button" class="band-chip ${isAll ? 'active' : ''}" data-band="ALL" onclick="toggleBandPreset(this)">Все<small>Авто</small></button>`;
+    routerSupportedBands.forEach(bNum => {
+      const key = String(bNum);
+      const isAct = !isAll && selectedBands.has(key);
+      const info = LTE_BAND_TABLE[bNum];
+      const sub = info ? (info[1] + ' ' + info[0]) : 'LTE';
+      html += `<button type="button" class="band-chip ${isAct ? 'active' : ''}" data-band="${key}" onclick="toggleBandPreset(this)">B${bNum}<small>${escapeHtml(sub)}</small></button>`;
+    });
+    grid.innerHTML = html;
+    syncBandSelectionUI();
+  }
+
+  function isAllBandsMask(cleanHex, bandList) {
+    if (!cleanHex || cleanHex === '7FFFFFFFFFFFFFFF') return true;
+    if (routerMaxLteMaskHex && routerMaxLteMaskHex !== '7FFFFFFFFFFFFFFF' && cleanHex === routerMaxLteMaskHex && routerSupportedBands.length >= 4) {
+      return true;
+    }
+    if (routerSupportedBands.length >= 4 && bandList.length >= routerSupportedBands.length) {
+      return routerSupportedBands.every(b => bandList.includes(b));
+    }
+    return false;
+  }
+
+  function applyRouterBandsOnce(res) {
+    if (res.networkMode) lastAppliedNetworkMode = res.networkMode;
+    if (res.networkBand) lastAppliedNetworkBand = res.networkBand;
+    if (res.deviceName) lastKnownDeviceName = String(res.deviceName).trim();
+
+    loadSavedBandsFromMemory();
+
+    const cleanSup = String(res.supportedLteMask || '').trim().replace(/^0x/i, '').toUpperCase();
+    const hwBands = (cleanSup && cleanSup !== '7FFFFFFFFFFFFFFF') ? maskHexToBandList(cleanSup) : [];
+    const xmlListBands = extractBandsFromNetModeListXml(res.netModeListXml || '');
+    const profileBands = getProfileBandsForDevice(lastKnownDeviceName);
+    const cleanHex = String(res.lteBand || '').trim().replace(/^0x/i, '').toUpperCase();
+    const currentBands = (cleanHex && cleanHex !== '7FFFFFFFFFFFFFFF') ? maskHexToBandList(cleanHex) : [];
+
+    const merged = new Set([
+      ...routerSupportedBands,
+      ...hwBands,
+      ...xmlListBands,
+      ...profileBands,
+      ...currentBands
+    ]);
+    if (merged.size > 0) {
+      routerSupportedBands = [...merged].sort((a, b) => a - b);
+    }
+
+    if (hwBands.length > 0) {
+      routerMaxLteMaskHex = cleanSup;
+    } else if (routerSupportedBands.length >= 4) {
+      routerMaxLteMaskHex = computeLteBandHexFromSet(new Set(routerSupportedBands.map(String)));
+    }
+
+    if (isAllBandsMask(cleanHex, currentBands)) {
+      selectedBands = new Set(['ALL']);
+    } else if (currentBands.length > 0) {
+      selectedBands = new Set(currentBands.map(String));
+    } else {
+      selectedBands = new Set(['ALL']);
+    }
+
+    saveBandsToMemory();
+    renderBandGridFromRouter();
+  }
+
+  async function initModemBandsOnAuth() {
+    if (modemSourceMode !== 'huawei' || huaweiLoggedOut) return;
+    if (modemBandsInitializedForLogin || modemBandsFetching) return;
+
+    if (loadSavedBandsFromMemory()) {
+      renderBandGridFromRouter();
+    }
+
+    modemBandsFetching = true;
+    try {
+      const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+      const pass = document.getElementById('huawei-pass')?.value || '';
+      const res = await callHuaweiGetNetMode(ip, pass);
+      if (res && res.ok) {
+        modemBandsInitializedForLogin = true;
+        applyRouterBandsOnce(res);
+      }
+    } finally {
+      modemBandsFetching = false;
+    }
+  }
+
+  window.refreshRouterBandsNow = async function() {
+    if (modemSourceMode !== 'huawei' || huaweiLoggedOut || modemBandsFetching) return;
+    const btn = document.getElementById('btn-refresh-bands');
+    const stMsg = document.getElementById('band-status-msg');
+    const errMsg = document.getElementById('band-error-msg');
+    stMsg?.classList.add('hidden');
+    errMsg?.classList.add('hidden');
+    if (btn) btn.disabled = true;
+    modemBandsFetching = true;
+    try {
+      const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+      const pass = document.getElementById('huawei-pass')?.value || '';
+      const res = await callHuaweiGetNetMode(ip, pass);
+      if (res && res.ok) {
+        modemBandsInitializedForLogin = true;
+        applyRouterBandsOnce(res);
+        if (stMsg) {
+          stMsg.textContent = 'Активные бэнды обновлены с модема';
+          stMsg.classList.remove('hidden');
+        }
+      } else if (errMsg) {
+        errMsg.textContent = (res && res.error) || 'Не удалось прочитать бэнды с модема';
+        errMsg.classList.remove('hidden');
+      }
+    } finally {
+      modemBandsFetching = false;
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  function syncBandSelectionUI() {
+    const grid = document.getElementById('modem-band-grid');
+    const badge = document.getElementById('band-active-badge');
+    const hexInp = document.getElementById('modem-custom-lte-hex');
+    const isAll = selectedBands.has('ALL') || selectedBands.size === 0;
+    if (grid) {
+      grid.querySelectorAll('.band-chip').forEach(btn => {
+        const b = btn.getAttribute('data-band');
+        if (isAll) {
+          btn.classList.toggle('active', b === 'ALL');
+        } else {
+          btn.classList.toggle('active', b !== 'ALL' && selectedBands.has(b));
+        }
+      });
+    }
+    if (badge) {
+      if (isAll) {
+        badge.textContent = 'Все (Авто)';
+      } else {
+        const list = [...selectedBands].sort((a, b) => Number(a) - Number(b)).map(b => 'B' + b);
+        badge.textContent = list.join(' + ');
+      }
+    }
+    if (hexInp) {
+      hexInp.value = computeLteBandHexFromSet(selectedBands);
+    }
+  }
+
+  window.toggleBandPreset = function(btn) {
+    const band = btn.getAttribute('data-band');
+    if (!band) return;
+    if (band === 'ALL') {
+      selectedBands = new Set(['ALL']);
+    } else {
+      selectedBands.delete('ALL');
+      if (selectedBands.has(band)) {
+        selectedBands.delete(band);
+      } else {
+        selectedBands.add(band);
+      }
+      if (selectedBands.size === 0) {
+        selectedBands = new Set(['ALL']);
+      }
+    }
+    syncBandSelectionUI();
+  };
+
+  window.applySelectedBands = async function() {
+    const okEl = document.getElementById('band-status-msg');
+    const errEl = document.getElementById('band-error-msg');
+    const btn = document.getElementById('btn-apply-bands');
+    if (okEl) { okEl.classList.add('hidden'); okEl.textContent = ''; }
+    if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+
+    const isAll = selectedBands.has('ALL') || selectedBands.size === 0;
+    const lteHex = computeLteBandHexFromSet(selectedBands);
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Применение...';
+    }
+
+    try {
+      if (modemSourceMode === 'huawei') {
+        const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+        const pass = document.getElementById('huawei-pass')?.value || '';
+        const res = await callHuaweiSetBand(ip, pass, lastAppliedNetworkMode, lastAppliedNetworkBand, lteHex);
+        if (res && res.ok) {
+          if (isAll) selectedBands = new Set(['ALL']);
+          saveBandsToMemory();
+          renderBandGridFromRouter();
+          const appliedLabel = document.getElementById('band-active-badge')?.textContent || 'Все (Авто)';
+          if (okEl) {
+            okEl.textContent = `Бэнды применены (${appliedLabel})`;
+            okEl.classList.remove('hidden');
+          }
+          if (typeof window.showCenterNotice === 'function') {
+            window.showCenterNotice(`Бэнды применены (${appliedLabel})`, false);
+          }
+        } else {
+          const bErr = (res && res.error) || 'Не удалось применить бэнды на модеме';
+          if (errEl) {
+            errEl.textContent = bErr;
+            errEl.classList.remove('hidden');
+          }
+          if (typeof window.showCenterNotice === 'function') {
+            window.showCenterNotice(bErr, true);
+          }
+        }
+      } else {
+        const bandList = isAll
+          ? 'any'
+          : [...selectedBands].sort((a, b) => Number(a) - Number(b)).map(b => 'eutran-' + b).join('|');
+        const cmd = `if command -v mmcli >/dev/null 2>&1; then mmcli -m any --set-bands "${bandList}" 2>&1; else echo "mmcli не найден"; fi`;
+        const res = await callSsh(cmd);
+        if (res && res.ok) {
+          saveBandsToMemory();
+          if (okEl) {
+            okEl.textContent = res.output ? res.output : 'Команда смены бэндов отправлена';
+            okEl.classList.remove('hidden');
+          }
+        } else if (errEl) {
+          errEl.textContent = (res && res.error) || 'Ошибка SSH при смене бэндов';
+          errEl.classList.remove('hidden');
+        }
+      }
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Применить бэнды';
+      }
+    }
+  };
+
+
+  function extractNumber(val) {
+    if (val === undefined || val === null || typeof val === 'boolean') return null;
+    if (typeof val === 'number') return Number.isFinite(val) ? val : null;
+    const s = String(val).trim();
+    if (!s || s === '-' || s === '--' || s === 'None' || s === 'N/A' || s === 'NA') return null;
+    const m = s.match(/^(?:[<>]=?)?\s*(-?\d+(?:\.\d+)?)\s*[a-zA-Z%/]*$/);
+    return m ? parseFloat(m[1]) : null;
+  }
+
+  function parseCellId(raw) {
+    if (raw === undefined || raw === null || raw === '') return { eNodeB: null, sector: null };
+    const s = String(raw).trim();
+    let cid = NaN;
+    if (/^0x/i.test(s) || /[a-f]/i.test(s)) {
+      cid = parseInt(s.replace(/^0x/i, ''), 16);
+    } else {
+      cid = parseInt(s, 10);
+    }
+    if (!Number.isFinite(cid) || cid <= 0 || cid > 0x0FFFFFFF) return { eNodeB: null, sector: null };
+    return { eNodeB: Math.floor(cid / 256), sector: cid % 256 };
+  }
+
+  function dlEarfcn(earfcnRaw) {
+    if (earfcnRaw === undefined || earfcnRaw === null || earfcnRaw === '' || earfcnRaw === '-') return null;
+    const s = String(earfcnRaw);
+    const mDl = s.match(/DL[:\s]*(\d+)/i);
+    if (mDl) return parseInt(mDl[1], 10);
+    const mNum = s.match(/^\s*(\d+)\s*$/);
+    return mNum ? parseInt(mNum[1], 10) : null;
+  }
+
+  function earfcnToBand(earfcn) {
+    const e = parseInt(earfcn, 10);
+    if (!Number.isFinite(e)) return null;
+    for (const [bStr, info] of Object.entries(LTE_BAND_TABLE)) {
+      if (e >= info[3] && e <= info[4]) return parseInt(bStr, 10);
+    }
+    return null;
+  }
+
+  function earfcnToFreqMhz(earfcn) {
+    const n = dlEarfcn(earfcn);
+    if (n === null) return null;
+    const band = earfcnToBand(n);
+    if (band === null || !LTE_BAND_TABLE[band]) return null;
+    const info = LTE_BAND_TABLE[band];
+    return Math.round((info[2] + 0.1 * (n - info[3])) * 10) / 10;
+  }
+
+  function parseLteCarriers(raw) {
+    if (!raw) return [];
+    const parts = String(raw).split('+');
+    if (parts.length > 16) return [];
+    const result = [];
+    for (const part of parts) {
+      const m = part.match(/^\s*(\d+(?:\.\d+)?)MHz@(\d+)\(B(\d+)\)\s*$/i);
+      if (!m) return [];
+      const width = parseFloat(m[1]);
+      const channel = parseInt(m[2], 10);
+      const band = parseInt(m[3], 10);
+      if (![1.4, 3, 5, 10, 15, 20].includes(width) || earfcnToBand(channel) !== band) return [];
+      if (result.some(c => c.earfcn === channel)) return [];
+      result.push({ band, earfcn: channel, bandwidth: width });
+    }
+    return result;
+  }
+
+  function activeBands(bandRaw, earfcnRaw) {
+    const primary = earfcnToBand(dlEarfcn(earfcnRaw));
+    let fromBand = [];
+    if (bandRaw !== undefined && bandRaw !== null && bandRaw !== '' && bandRaw !== '-') {
+      let s = String(bandRaw).trim();
+      if (/^0x/i.test(s)) {
+        const mask = parseInt(s.slice(2), 16) || 0;
+        for (let b = 1; b <= 31; b++) {
+          if (REGION_BANDS.has(b) && (mask & (1 << (b - 1)))) fromBand.push(b);
+        }
+      } else {
+        s = s.replace(/\d+(?:\.\d+)?\s*MHz/gi, ' ');
+        const bMatches = [...s.matchAll(/B(\d+)/gi)].map(m => parseInt(m[1], 10)).filter(b => REGION_BANDS.has(b));
+        if (bMatches.length) {
+          fromBand = bMatches;
+        } else {
+          fromBand = [...s.matchAll(/\d+/g)].map(m => parseInt(m[0], 10)).filter(b => REGION_BANDS.has(b));
+        }
+      }
+    }
+    const active = [];
+    if (primary !== null) active.push(primary);
+    for (const b of fromBand) {
+      if (!active.includes(b)) active.push(b);
+    }
+    return active;
+  }
+
+  function formatBandList(bands) {
+    const uniq = [...new Set(bands)];
+    if (!uniq.length) return '-';
+    if (uniq.length === 1) {
+      const b = uniq[0];
+      const f = BAND_FREQ_MAP[b] || '';
+      return `B${b}` + (f ? ` (${f} МГц)` : '');
+    }
+    return 'CA: ' + uniq.map(b => {
+      const f = BAND_FREQ_MAP[b] || '';
+      return `B${b}` + (f ? `/${f}` : '');
+    }).join(' + ');
+  }
+
+  function parsePuschPower(txpower) {
+    if (!txpower) return null;
+    const s = String(txpower);
+    const m = s.match(/PPusch\s*:\s*(-?\d+(?:\.\d+)?)/i);
+    if (m) return parseFloat(m[1]);
+    return extractNumber(s);
+  }
+
+  let huaweiLoggedOut = false;
+
+  function initModemPrefs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(MODEM_PREF_KEY) || '{}');
+      if (saved.ip) {
+        const ipEl = document.getElementById('huawei-ip');
+        if (ipEl) ipEl.value = saved.ip;
+      }
+      if (saved.pass) {
+        const passEl = document.getElementById('huawei-pass');
+        if (passEl) passEl.value = saved.pass;
+      }
+      if (saved.sourceMode === 'openwrt' || saved.sourceMode === 'huawei') {
+        modemSourceMode = saved.sourceMode;
+      }
+      huaweiLoggedOut = Boolean(saved.loggedOut);
+    } catch (_) {}
+    loadSavedBandsFromMemory();
+    applyModemSourceUI();
+    const initPass = (document.getElementById('huawei-pass')?.value || '').trim();
+    if (modemSourceMode === 'huawei' && !huaweiLoggedOut && initPass.length > 0) {
+      setHuaweiLoadingUI(true);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initModemPrefs);
+  } else {
+    initModemPrefs();
+  }
+
+  function saveModemPrefs() {
+    try {
+      const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+      const pass = document.getElementById('huawei-pass')?.value || '';
+      localStorage.setItem(MODEM_PREF_KEY, JSON.stringify({ ip, pass, sourceMode: modemSourceMode, loggedOut: huaweiLoggedOut }));
+    } catch (_) {}
+  }
+
+  let huaweiConnected = false;
+  let lastHuaweiConnLabel = '';
+
+  function setHuaweiLoadingUI(loading) {
+    const authPanel = document.getElementById('huawei-auth-panel');
+    const connBar = document.getElementById('huawei-connected-bar');
+    const loadPanel = document.getElementById('huawei-loading-panel');
+    if (modemSourceMode !== 'huawei') {
+      loadPanel?.classList.add('hidden');
+      return;
+    }
+    if (loading) {
+      authPanel?.classList.add('hidden');
+      connBar?.classList.add('hidden');
+      loadPanel?.classList.remove('hidden');
+    } else {
+      loadPanel?.classList.add('hidden');
+    }
+  }
+
+  function setHuaweiConnectedUI(connected, labelText = '') {
+    huaweiConnected = connected;
+    if (labelText) {
+      lastHuaweiConnLabel = labelText;
+    }
+    const authPanel = document.getElementById('huawei-auth-panel');
+    const connBar = document.getElementById('huawei-connected-bar');
+    const loadPanel = document.getElementById('huawei-loading-panel');
+    const stEl = document.getElementById('modem-conn-status');
+    if (modemSourceMode !== 'huawei') {
+      loadPanel?.classList.add('hidden');
+      authPanel?.classList.add('hidden');
+      connBar?.classList.add('hidden');
+      return;
+    }
+    if (connected) {
+      loadPanel?.classList.add('hidden');
+      authPanel?.classList.add('hidden');
+      connBar?.classList.remove('hidden');
+      document.getElementById('modem-bands-card')?.classList.remove('hidden');
+      if (stEl) {
+        stEl.style.display = 'block';
+        stEl.style.color = '#4ce5b6';
+        const fallbackIp = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+        stEl.textContent = labelText || lastHuaweiConnLabel || `${fallbackIp} · 1.5с`;
+      }
+    } else {
+      loadPanel?.classList.add('hidden');
+      authPanel?.classList.remove('hidden');
+      connBar?.classList.add('hidden');
+      document.getElementById('modem-bands-card')?.classList.add('hidden');
+    }
+  }
+
+  window.onHuaweiPassInput = function() {
+    const bandsCard = document.getElementById('modem-bands-card');
+    if (!huaweiConnected || modemSourceMode !== 'huawei' || huaweiLoggedOut) {
+      bandsCard?.classList.add('hidden');
+    }
+  };
+
+  window.showHuaweiAuthForm = function() {
+    setHuaweiConnectedUI(false);
+  };
+
+  window.toggleHuaweiPassVisibility = function() {
+    const inp = document.getElementById('huawei-pass');
+    const btn = document.getElementById('btn-huawei-pass-toggle');
+    if (!inp) return;
+    const nextType = inp.type === 'password' ? 'text' : 'password';
+    inp.type = nextType;
+    if (btn) btn.textContent = nextType === 'text' ? 'Скрыть' : 'Показать';
+  };
+
+  function clearModemTelemetryUI() {
+    lastModemSample = null;
+    modemCellKey = '';
+    modemCellSamples = 0;
+    document.getElementById('modem-telemetry-box')?.classList.add('hidden');
+    document.getElementById('modem-bands-card')?.classList.add('hidden');
+    const errEl = document.getElementById('modem-error');
+    if (errEl) {
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+    }
+  }
+
+  function applyModemSourceUI() {
+    const isHuawei = modemSourceMode === 'huawei';
+    document.getElementById('modem-mode-huawei')?.classList.toggle('active', isHuawei);
+    document.getElementById('modem-mode-openwrt')?.classList.toggle('active', !isHuawei);
+    document.getElementById('openwrt-modem-panel')?.classList.toggle('hidden', isHuawei);
+    const errEl = document.getElementById('modem-error');
+    if (errEl) {
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+    }
+    if (!isHuawei) {
+      stopModemAutoPoll();
+      document.getElementById('huawei-loading-panel')?.classList.add('hidden');
+      document.getElementById('huawei-auth-panel')?.classList.add('hidden');
+      document.getElementById('huawei-connected-bar')?.classList.add('hidden');
+      document.getElementById('modem-telemetry-box')?.classList.add('hidden');
+      document.getElementById('modem-bands-card')?.classList.add('hidden');
+    } else {
+      const hasSavedPass = ((document.getElementById('huawei-pass')?.value || '').trim().length > 0);
+      if (!huaweiConnected && !huaweiLoggedOut && hasSavedPass) {
+        setHuaweiLoadingUI(true);
+      } else {
+        setHuaweiConnectedUI(huaweiConnected, lastHuaweiConnLabel);
+      }
+      if (huaweiConnected && !huaweiLoggedOut && lastModemSample) {
+        document.getElementById('modem-telemetry-box')?.classList.remove('hidden');
+        document.getElementById('modem-bands-card')?.classList.remove('hidden');
+      } else {
+        document.getElementById('modem-telemetry-box')?.classList.add('hidden');
+        document.getElementById('modem-bands-card')?.classList.add('hidden');
+      }
+    }
+  }
+
+  window.setModemSourceMode = function(mode) {
+    const nextMode = mode === 'openwrt' ? 'openwrt' : 'huawei';
+    modemSourceMode = nextMode;
+    saveModemPrefs();
+    applyModemSourceUI();
+    if (state.activeTab === 'modem' && nextMode === 'huawei' && !huaweiLoggedOut) {
+      const savedPass = (document.getElementById('huawei-pass')?.value || '').trim();
+      const shouldAutoAuth = !huaweiConnected && savedPass.length > 0;
+      if (shouldAutoAuth) setHuaweiLoadingUI(true);
+      pollModemNow(!shouldAutoAuth);
+    }
+  };
+
+  window.discoverHuaweiModem = async function() {
+    const btn = document.getElementById('btn-huawei-find');
+    const errEl = document.getElementById('modem-error');
+    if (errEl) errEl.classList.add('hidden');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Поиск...';
+    }
+    try {
+      const res = await callHuaweiDiscover();
+      if (res && res.ok && res.ip) {
+        const ipEl = document.getElementById('huawei-ip');
+        if (ipEl) ipEl.value = res.ip;
+        saveModemPrefs();
+      } else if (errEl) {
+        errEl.textContent = (res && res.error) || 'Роутер Huawei не найден';
+        errEl.classList.remove('hidden');
+      }
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Найти';
+      }
+    }
+  };
+
+  window.connectHuaweiModem = function() {
+    huaweiLoggedOut = false;
+    saveModemPrefs();
+    pollModemNow(false);
+  };
+
+  function callHuaweiSetDataSwitch(ip, pass, enable) {
+    return new Promise((resolve) => {
+      const id = 'huawei_ds_' + (cbSeq++);
+      callbacks[id] = (res) => {
+        if (res && typeof res === 'object') {
+          resolve(res);
+        } else if (typeof res === 'string') {
+          try {
+            resolve(JSON.parse(res));
+          } catch (e) {
+            resolve({ ok: false, error: res || 'Некорректный ответ роутера' });
+          }
+        } else {
+          resolve({ ok: false, error: 'Пустой ответ от моста управления интернетом' });
+        }
+      };
+      try {
+        if (typeof AndroidBridge === 'undefined' || typeof AndroidBridge.huaweiSetDataSwitch !== 'function') {
+          delete callbacks[id];
+          resolve({ ok: false, error: 'Метод huaweiSetDataSwitch недоступен в APK' });
+          return;
+        }
+        AndroidBridge.huaweiSetDataSwitch(id, ip, pass, Boolean(enable));
+      } catch (e) {
+        delete callbacks[id];
+        resolve({ ok: false, error: 'Ошибка вызова AndroidBridge.huaweiSetDataSwitch: ' + (e && e.message ? e.message : String(e)) });
+      }
+    });
+  }
+
+  window.toggleHuaweiMobileData = async function() {
+    if (window.__huaweiDataSwitching) return;
+    const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+    const pass = document.getElementById('huawei-pass')?.value || '';
+    const currentlyOnline = !(lastModemSample && lastModemSample.dataConnected === false);
+    const targetEnable = !currentlyOnline;
+
+    const inetBtn = document.getElementById('btn-huawei-inet-toggle');
+    const inetLbl = document.getElementById('huawei-inet-state-label');
+    const errEl = document.getElementById('modem-error');
+    if (errEl) {
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+    }
+
+    window.__huaweiDataSwitching = true;
+    if (inetBtn) {
+      inetBtn.disabled = true;
+      inetBtn.textContent = targetEnable ? 'Включение...' : 'Отключение...';
+    }
+    if (inetLbl) {
+      inetLbl.textContent = targetEnable ? 'Включение интернета...' : 'Отключение интернета...';
+      inetLbl.style.color = '#cbd5e1';
+    }
+
+    try {
+      const res = await callHuaweiSetDataSwitch(ip, pass, targetEnable);
+      if (!res || !res.ok) {
+        if (errEl) {
+          errEl.textContent = (res && res.error) || 'Не удалось переключить интернет на модеме';
+          errEl.classList.remove('hidden');
+        }
+      } else {
+        if (lastModemSample) {
+          lastModemSample.dataConnected = targetEnable;
+          updateModemMetricsUI(lastModemSample);
+        }
+        setTimeout(() => {
+          if (typeof pollModemNow === 'function') pollModemNow(true);
+        }, 900);
+      }
+    } finally {
+      window.__huaweiDataSwitching = false;
+      if (inetBtn) {
+        inetBtn.disabled = false;
+        const isOnline = !(lastModemSample && lastModemSample.dataConnected === false);
+        inetBtn.textContent = isOnline ? 'Отключить интернет' : 'Включить интернет';
+        inetBtn.className = isOnline ? 'btn btn-sm btn-danger-soft' : 'btn btn-sm btn-primary';
+      }
+    }
+  };
+
+  window.logoutHuaweiModem = function() {
+    stopModemAutoPoll();
+    const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+    huaweiConnected = false;
+    huaweiLoggedOut = true;
+    lastHuaweiConnLabel = '';
+    const hPassInp = document.getElementById('huawei-pass');
+    if (hPassInp) hPassInp.value = '';
+    const lPassInp = document.getElementById('login-huawei-pass');
+    if (lPassInp) lPassInp.value = '';
+    saveModemPrefs();
+    clearSavedBandsMemory();
+    setHuaweiConnectedUI(false);
+    clearModemTelemetryUI();
+    callHuaweiLogout(ip);
+  };
+
+  window.disconnectHuaweiModem = window.logoutHuaweiModem;
+
+  window.resetModemPeaks = function() {
+    modemPeaks = { sinr: null, rsrp: null, rsrq: null, rssi: null };
+    modemHistory = { sinr: [], rsrp: [], rsrq: [], rssi: [] };
+    renderModemChart();
+    if (lastModemSample) updateModemMetricsUI(lastModemSample);
+  };
+
+  window.selectModemChartMetric = function(metric) {
+    if (!['sinr', 'rsrp', 'rsrq', 'rssi'].includes(metric)) return;
+    modemChartMetric = metric;
+    ['sinr', 'rsrp', 'rsrq', 'rssi'].forEach(m => {
+      document.getElementById('mtab-' + m)?.classList.toggle('active', m === metric);
+    });
+    renderModemChart();
+  };
+
+  let modemPollInFlight = false;
+
+  function startModemAutoPoll() {
+    stopModemAutoPoll();
+    modemTimer = setInterval(() => {
+      if (
+        modemSourceMode === 'huawei' &&
+        huaweiConnected &&
+        !modemPollInFlight &&
+        state.activeTab === 'modem' &&
+        !document.getElementById('app-screen')?.classList.contains('hidden')
+      ) {
+        pollModemNow(true);
+      }
+    }, 1500);
+  }
+
+  function stopModemAutoPoll() {
+    if (modemTimer) {
+      clearInterval(modemTimer);
+      modemTimer = null;
+    }
+  }
+
+  function evaluateSignal(param, val) {
+    if (val === null || Number.isNaN(val)) return { text: 'Нет данных', color: '#94a3b8' };
+    if (param === 'rsrp') {
+      if (val >= -80) return { text: 'Отличный', color: '#4ce5b6' };
+      if (val >= -90) return { text: 'Хороший', color: '#4ce5b6' };
+      if (val >= -100) return { text: 'Средний', color: '#fbbf24' };
+      return { text: 'Плохой', color: '#ff6b6b' };
+    }
+    if (param === 'sinr') {
+      if (val >= 20) return { text: 'Идеальный', color: '#4ce5b6' };
+      if (val >= 13) return { text: 'Хороший', color: '#4ce5b6' };
+      if (val >= 0) return { text: 'Шумный', color: '#fbbf24' };
+      return { text: 'Критичный', color: '#ff6b6b' };
+    }
+    if (param === 'rssi') {
+      if (val >= -65) return { text: 'Сильный', color: '#4ce5b6' };
+      if (val >= -75) return { text: 'Нормальный', color: '#4ce5b6' };
+      if (val >= -85) return { text: 'Слабый', color: '#fbbf24' };
+      return { text: 'Очень слабый', color: '#ff6b6b' };
+    }
+    if (param === 'rsrq') {
+      if (val >= -10) return { text: 'Отличный', color: '#4ce5b6' };
+      if (val >= -15) return { text: 'Хороший', color: '#4ce5b6' };
+      if (val >= -20) return { text: 'Загрузка/помехи', color: '#fbbf24' };
+      return { text: 'Плохой', color: '#ff6b6b' };
+    }
+    return { text: '—', color: '#cbd5e1' };
+  }
+  function curveScore(param, val) {
+    const pts = HEALTH_CURVES[param];
+    if (val === null || Number.isNaN(val) || !pts) return 0;
+    if (val <= pts[0][0]) return pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i];
+      const [x1, y1] = pts[i + 1];
+      if (val <= x1) return y0 + ((y1 - y0) * (val - x0)) / (x1 - x0);
+    }
+    return pts[pts.length - 1][1];
+  }
+
+  function calculateOverallHealth(rsrp, sinr) {
+    if (rsrp === null || sinr === null || Number.isNaN(rsrp) || Number.isNaN(sinr)) {
+      return { pct: 0, label: 'Нет данных' };
+    }
+    const rPct = curveScore('rsrp', rsrp);
+    const sPct = curveScore('sinr', sinr);
+    const overall = Math.max(0, Math.min(100, Math.round(Math.min(rPct, sPct) * 0.7 + Math.max(rPct, sPct) * 0.3)));
+    if (overall >= 85) return { pct: overall, label: `Отличный сигнал (${overall}%)` };
+    if (overall >= 65) return { pct: overall, label: `Хороший сигнал (${overall}%)` };
+    if (overall >= 35) return { pct: overall, label: `Средний сигнал — крутите антенну (${overall}%)` };
+    return { pct: overall, label: `Слабый сигнал — ищите лучше (${overall}%)` };
+  }
+
+  function getJitterRsrp() {
+    const hist = modemHistory.rsrp;
+    if (Math.min(hist.length, modemCellSamples) < 5) return null;
+    const recent = hist.slice(-5).map(x => (typeof x === 'object' && x !== null ? x.val : x));
+    return Math.max(...recent) - Math.min(...recent);
+  }
+
+  function buildInstallerAdvice(sample) {
+    const tips = [];
+    if (sample.rsrp !== null && sample.sinr !== null) {
+      if (sample.rsrp >= -95 && sample.sinr < 5) {
+        tips.push('Уровень есть, но много помех: сместите азимут, попробуйте другой сектор или проверьте поляризацию.');
+      } else if (sample.rsrp < -110 && sample.sinr >= 10) {
+        tips.push('Сигнал чистый, но слабый: поднимите антенну выше, возьмите антенну с большим усилением или укоротите кабель.');
+      }
+    }
+    if (sample.rsrq !== null && sample.sinr !== null && sample.rsrq < -15 && sample.sinr >= 13) {
+      tips.push('Сота загружена: сравните с соседней сотой или другим бэндом.');
+    }
+    if (sample.puschDbm !== null && sample.puschDbm >= 20.0) {
+      tips.push('Модем передаёт почти на максимуме мощности: отдача ограничена — нужна антенна точнее или выше.');
+    }
+    const jit = getJitterRsrp();
+    if (jit !== null && jit >= 7) {
+      tips.push('Сигнал «гуляет»: проверьте крепление антенны и переотражения.');
+    }
+    return tips.length ? tips[0] : 'Сигнал стабильный: текущая ориентация антенны обеспечивает нормальный приём.';
+  }
+
+  let lastModemSample = null;
+
+  function updateModemMetricsUI(sample) {
+    if (modemSourceMode !== 'huawei' || huaweiLoggedOut) return;
+    lastModemSample = sample;
+    document.getElementById('modem-telemetry-box')?.classList.remove('hidden');
+
+    const newCellKey = `${sample.earfcn || ''}:${sample.pci || ''}:${sample.cellId || ''}`;
+    if (newCellKey !== '::' && modemCellKey && newCellKey !== modemCellKey) {
+      modemCellSamples = 0;
+      }
+    if (newCellKey !== '::') modemCellKey = newCellKey;
+    if (sample.rsrp !== null) modemCellSamples += 1;
+
+    const health = calculateOverallHealth(sample.rsrp, sample.sinr);
+    const shortHealth = health.pct > 0
+      ? (health.pct >= 85 ? `Отличный (${health.pct}%)` : health.pct >= 65 ? `Хороший (${health.pct}%)` : health.pct >= 35 ? `Средний (${health.pct}%)` : `Слабый (${health.pct}%)`)
+      : 'Нет данных';
+    const opPrefix = sample.operator ? `${sample.operator} · ` : '';
+    const ratShort = sample.rat === 'LTE+ (CA)' ? 'LTE+' : sample.rat;
+    const summaryEl = document.getElementById('modem-signal-summary');
+    if (summaryEl) {
+      const netSuffix = sample.dataConnected === false ? ' · Интернет отключён' : '';
+      summaryEl.textContent = `${opPrefix}${ratShort} · ${shortHealth}${netSuffix}`;
+    }
+
+    const inetLbl = document.getElementById('huawei-inet-state-label');
+    const inetBtn = document.getElementById('btn-huawei-inet-toggle');
+    const isOnline = sample.dataConnected !== false;
+    if (inetLbl) {
+      inetLbl.textContent = isOnline ? 'Интернет подключён' : 'Интернет отключён';
+      inetLbl.style.color = isOnline ? '#4ce5b6' : '#ff5c5c';
+    }
+    if (inetBtn && !window.__huaweiDataSwitching) {
+      inetBtn.textContent = isOnline ? 'Отключить интернет' : 'Включить интернет';
+      inetBtn.className = isOnline ? 'btn btn-sm btn-danger-soft' : 'btn btn-sm btn-primary';
+    }
+    if (typeof syncOverviewTopology === 'function') {
+      syncOverviewTopology(
+        isOnline,
+        typeof window.__lastOverviewClientCount === 'number' ? window.__lastOverviewClientCount : 0,
+        window.__lastOverviewWifiState || { has24: false, has5: false }
+      );
+    }
+
+    const cellParts = [];
+    if (sample.bandDisplay && sample.bandDisplay !== '-') {
+      cellParts.push(sample.bandDisplay.replace(/^CA:\s*/i, ''));
+    }
+    if (sample.freqMhz !== null) cellParts.push(`${sample.freqMhz} МГц`);
+    else if (sample.earfcn !== null) cellParts.push(`EARFCN ${sample.earfcn}`);
+    if (sample.pci !== null) cellParts.push(`PCI ${sample.pci}`);
+    else if (sample.enodeb !== null && sample.sector !== null) cellParts.push(`eNB ${sample.enodeb}/${sample.sector}`);
+    const cellEl = document.getElementById('modem-cell-details');
+    if (cellEl) {
+      cellEl.textContent = cellParts.length ? cellParts.join(' · ') : 'Параметры соты уточняются';
+    }
+
+    ['rsrp', 'sinr', 'rsrq', 'rssi'].forEach(m => {
+      const val = sample[m];
+      const valEl = document.getElementById('m-val-' + m);
+      const qualEl = document.getElementById('m-qual-' + m);
+      const peakEl = document.getElementById('m-peak-' + m);
+
+      const q = evaluateSignal(m, val);
+      if (val !== null && !Number.isNaN(val)) {
+        if (modemPeaks[m] === null || val > modemPeaks[m]) {
+          modemPeaks[m] = val;
+        }
+        modemHistory[m].push({ val: val, color: q.color });
+        if (modemHistory[m].length > 40) modemHistory[m].shift();
+      }
+      if (valEl) {
+        valEl.textContent = (val !== null && !Number.isNaN(val)) ? String(val) : '—';
+        valEl.style.color = (val !== null && !Number.isNaN(val)) ? q.color : '#cbd5e1';
+      }
+      if (qualEl) {
+        qualEl.textContent = q.text;
+        qualEl.style.color = q.color;
+      }
+      if (peakEl) {
+        peakEl.textContent = modemPeaks[m] !== null ? `макс ${modemPeaks[m]}` : 'макс —';
+      }
+      if (m === 'rsrp') {
+        const barEl = document.getElementById('m-bar-rsrp');
+        if (barEl) {
+          const pct = (val !== null && !Number.isNaN(val)) ? Math.max(4, Math.min(100, Math.round(((val + 125) / 50) * 100))) : 0;
+          barEl.style.width = pct + '%';
+          barEl.style.backgroundColor = q.color;
+        }
+      }
+    });
+
+    renderModemChart();
+  }
+
+  function renderModemChart() {
+    const canvas = document.getElementById('modem-chart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.fillStyle = '#080b0f';
+    ctx.fillRect(0, 0, w, h);
+
+    const rawSeries = modemHistory[modemChartMetric] || [];
+    const series = rawSeries.map(item => {
+      if (item && typeof item === 'object') {
+        const val = Number(item.val);
+        const col = item.color || evaluateSignal(modemChartMetric, val).color;
+        return { val: val, color: col };
+      }
+      const val = Number(item);
+      return { val: val, color: evaluateSignal(modemChartMetric, val).color };
+    }).filter(pt => Number.isFinite(pt.val));
+
+    const capEl = document.getElementById('modem-chart-caption');
+    if (capEl) {
+      capEl.textContent = `${modemChartMetric.toUpperCase()} · замеров: ${series.length}`;
+    }
+
+    if (series.length < 1) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Накопление точек графика...', w / 2, h / 2);
+      return;
+    }
+
+    const vals = series.map(pt => pt.val);
+    const sMax = Math.max(...vals);
+    const sMin = Math.min(...vals);
+    const minSpan = modemChartMetric === 'rsrq' ? 4.0 : 10.0;
+    let topV = sMax + 1;
+    let botV = sMin - 1;
+    if (topV - botV < minSpan) {
+      const mid = (sMax + sMin) / 2;
+      topV = Math.round((mid + minSpan / 2) * 10) / 10;
+      botV = Math.round((mid - minSpan / 2) * 10) / 10;
+    } else {
+      topV = Math.round(topV * 10) / 10;
+      botV = Math.round(botV * 10) / 10;
+    }
+
+    const padL = 52;
+    const padR = 14;
+    const padT = 26;
+    const padB = 12;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = 1;
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 12px sans-serif';
+    ctx.textAlign = 'right';
+    for (let g = 0; g <= 4; g++) {
+      const gy = padT + (plotH * g) / 4;
+      const gv = Math.round((topV - ((topV - botV) * g) / 4) * 10) / 10;
+      ctx.beginPath();
+      ctx.moveTo(padL, gy);
+      ctx.lineTo(w - padR, gy);
+      ctx.stroke();
+      ctx.fillText(String(gv), padL - 7, gy + 4);
+    }
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '700 13px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`Макс: ${sMax}`, padL, 16);
+    ctx.textAlign = 'right';
+    ctx.fillText(`Мин: ${sMin}`, w - padR, 16);
+
+    const maxBars = 40;
+    const slotW = plotW / maxBars;
+    const barW = Math.max(4, slotW * 0.66);
+
+    series.forEach((pt, idx) => {
+      const norm = Math.max(0.05, Math.min(1, (pt.val - botV) / (topV - botV)));
+      const bh = norm * plotH;
+      const bx = padL + idx * slotW + (slotW - barW) / 2;
+      const by = padT + plotH - bh;
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(bx, by, barW, bh);
+    });
+  }
+
+  window.pollModemNow = async function(silent = false) {
+    const errEl = document.getElementById('modem-error');
+    const stEl = document.getElementById('modem-conn-status');
+    const btnEl = document.getElementById('btn-huawei-connect');
+
+    if (errEl && !silent) {
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+    }
+    if (!silent && modemSourceMode === 'huawei' && stEl) {
+      stEl.style.display = 'block';
+      stEl.style.color = '#4ce5b6';
+      stEl.textContent = 'Подключение и опрос модема...';
+    }
+    if (!silent && btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'Подключение...';
+    }
+
+    try {
+      if (modemSourceMode === 'huawei') {
+        if (silent && huaweiLoggedOut) {
+          setHuaweiConnectedUI(false);
+          return;
+        }
+        if (modemPollInFlight) return;
+        modemPollInFlight = true;
+        const ip = (document.getElementById('huawei-ip')?.value || '').trim() || '192.168.8.1';
+        const pass = document.getElementById('huawei-pass')?.value || '';
+        saveModemPrefs();
+
+        const isAutoConnecting = !huaweiConnected && !huaweiLoggedOut && pass.trim().length > 0;
+        if ((isAutoConnecting || !silent) && !huaweiConnected) {
+          setHuaweiLoadingUI(true);
+        }
+
+        let resp;
+        try {
+          resp = await callHuaweiModem(ip, pass);
+          if ((isAutoConnecting || !silent) && resp && !resp.ok && /125003|100003/.test(String(resp.error || ''))) {
+            resp = await callHuaweiModem(ip, pass);
+          }
+        } finally {
+          modemPollInFlight = false;
+        }
+
+        if (modemSourceMode !== 'huawei' || huaweiLoggedOut) {
+          return;
+        }
+
+        if (!resp || !resp.ok) {
+          if (!silent || isAutoConnecting) {
+            setHuaweiConnectedUI(false);
+            if (errEl) {
+              errEl.textContent = (resp && resp.error) || 'Не удалось опросить Huawei';
+              errEl.classList.remove('hidden');
+            }
+          }
+          return;
+        }
+
+        const modelSuffix = resp.model ? ` (${resp.model})` : '';
+        setHuaweiConnectedUI(true, `${ip}${modelSuffix} · 1.5с`);
+        document.getElementById('modem-bands-card')?.classList.remove('hidden');
+        initModemBandsOnAuth();
+
+        const sig = resp.signal || {};
+        const mon = resp.monitoring || {};
+        const plmn = resp.plmn || {};
+
+        const rsrp = extractNumber(sig.rsrp);
+        const sinr = extractNumber(sig.sinr);
+        const rsrq = extractNumber(sig.rsrq);
+        const rssi = extractNumber(sig.rssi);
+        const hasLte = rsrp !== null || sinr !== null;
+        const hasNr = extractNumber(sig.nrrsrp) !== null || extractNumber(sig.nrsinr) !== null;
+
+        const netEx = extractNumber(mon.CurrentNetworkTypeEx);
+        let ratKey = '';
+        if (hasNr) {
+          ratKey = hasLte ? 'nr_nsa' : 'nr_sa';
+        } else if (netEx !== null && NETWORK_TYPE_EX_RAT[netEx]) {
+          ratKey = NETWORK_TYPE_EX_RAT[netEx];
+        } else if (hasLte) {
+          ratKey = 'lte';
+        }
+
+        const earfcn = dlEarfcn(sig.earfcn);
+        const freqMhz = earfcnToFreqMhz(earfcn);
+        let bands = hasLte ? activeBands(sig.band, sig.earfcn) : [];
+        let carriers = hasLte ? parseLteCarriers(sig.band || '') : [];
+        if (carriers.length && earfcn !== null && carriers[0].earfcn !== earfcn) {
+          carriers = [];
+        }
+        if (netEx === 101) {
+          bands = bands.slice(0, 1);
+          carriers = carriers.slice(0, 1);
+        }
+        const bandDisplay = carriers.length > 1
+          ? ('CA: ' + carriers.map(c => `B${c.band}`).join('+'))
+          : (bands.length ? formatBandList(bands) : (sig.band || '-'));
+
+        const { eNodeB, sector } = parseCellId(sig.cell_id);
+        const pciNum = extractNumber(sig.pci);
+        const opName = resolveOperatorName(plmn);
+
+        const connCode = String(mon.ConnectionStatus || '').trim();
+        const dsFlag = String(mon.dataswitch || '').trim();
+        const wanIp = String(mon.WanIPAddress || '').trim();
+        const isDataConnected = (dsFlag === '0' || connCode === '902' || connCode === '903')
+          ? false
+          : (connCode === '901' || (wanIp !== '' && wanIp !== '0.0.0.0') || dsFlag === '1');
+
+        const sample = {
+          operator: opName,
+          rat: RAT_LABELS[ratKey] || (plmn.Rat && !/^LTE/i.test(String(plmn.Rat).trim()) ? plmn.Rat : (String(plmn.Rat || '').includes('+') ? '4G+' : '4G')),
+          bandDisplay,
+          earfcn,
+          freqMhz,
+          cellId: sig.cell_id || '',
+          enodeb: eNodeB,
+          sector,
+          pci: pciNum,
+          sinr,
+          rsrp,
+          rsrq,
+          rssi,
+          puschDbm: parsePuschPower(sig.txpower),
+          dataConnected: isDataConnected
+        };
+        updateModemMetricsUI(sample);
+        if (!modemTimer) startModemAutoPoll();
+      } else {
+        stopModemAutoPoll();
+        const cmd = `
+          if command -v mmcli >/dev/null 2>&1; then
+            mmcli -m any --signal-get 2>/dev/null || true
+          elif command -v uqmi >/dev/null 2>&1; then
+            for d in /dev/cdc-wdm*; do
+              [ -e "$d" ] && uqmi -d "$d" --get-signal-info 2>/dev/null && break
+            done
+          fi
+        `;
+        const res = await callSsh(cmd);
+        if (stEl) stEl.style.display = 'none';
+        if (!res.ok || !(res.output || '').trim()) {
+          if (errEl) {
+            errEl.textContent = res.error || 'Встроенный модем / mmcli / uqmi на роутере OpenWrt не обнаружен';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        const outStr = res.output || '';
+        const earfcn = dlEarfcn((outStr.match(/earfcn[:\s]+([0-9]+)/i) || [])[1]);
+        const bandRaw = (outStr.match(/band[:\s]+([A-Za-z0-9]+)/i) || [])[1] || '';
+        const bands = activeBands(bandRaw, earfcn);
+        const cellRaw = (outStr.match(/cell[-_ ]?id[:\s]+([A-Fa-f0-9]+)/i) || [])[1] || '';
+        const { eNodeB, sector } = parseCellId(cellRaw);
+        const sample = {
+          operator: '',
+          rat: '4G',
+          bandDisplay: bands.length ? formatBandList(bands) : (bandRaw || '-'),
+          earfcn,
+          freqMhz: earfcnToFreqMhz(earfcn),
+          cellId: cellRaw,
+          enodeb: eNodeB,
+          sector,
+          pci: extractNumber((outStr.match(/pci[:\s]+([0-9]+)/i) || [])[1]),
+          sinr: extractNumber((outStr.match(/snr|sinr[^-0-9]*(-?[0-9]+(?:\.[0-9]+)?)/i) || [])[1]),
+          rsrp: extractNumber((outStr.match(/rsrp[^-0-9]*(-?[0-9]+(?:\.[0-9]+)?)/i) || [])[1]),
+          rsrq: extractNumber((outStr.match(/rsrq[^-0-9]*(-?[0-9]+(?:\.[0-9]+)?)/i) || [])[1]),
+          rssi: extractNumber((outStr.match(/rssi[^-0-9]*(-?[0-9]+(?:\.[0-9]+)?)/i) || [])[1]),
+          puschDbm: null
+        };
+      }
+    } catch (e) {
+      if (stEl) stEl.style.display = 'none';
+      if (errEl) {
+        errEl.textContent = 'Ошибка опроса модема: ' + (e && e.message ? e.message : e);
+        errEl.classList.remove('hidden');
+      }
+    } finally {
+      if (!silent && btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = 'Подключиться';
+      }
+    }
+  };
+</script>
+<script src="test_speed_activity.js"></script>
+<script>
+
+  let __isWifiOnline = true;
+
+  function queryNativeWifiConnected() {
+    try {
+      if (window.AndroidBridge && typeof AndroidBridge.isWifiConnected === 'function') {
+        return Boolean(AndroidBridge.isWifiConnected());
+      }
+    } catch (_) {}
+    return true;
+  }
+
+  window.onNativeWifiStateChanged = function(connected) {
+    const nextOnline = Boolean(connected);
+    const wasOffline = !__isWifiOnline;
+    __isWifiOnline = nextOnline;
+    const stub = document.getElementById('wifi-offline-stub');
+    if (!nextOnline) {
+      if (typeof closeDrawer === 'function') { try { closeDrawer(); } catch (_) {} }
+      if (typeof stopModemAutoPoll === 'function') { try { stopModemAutoPoll(); } catch (_) {} }
+      if (stub) stub.classList.remove('hidden');
+      return;
+    }
+    if (stub) stub.classList.add('hidden');
+    if (wasOffline) {
+      const appVisible = !document.getElementById('app-screen')?.classList.contains('hidden');
+      if (appVisible) {
+        if (typeof applyModemNavVisibility === 'function') { try { applyModemNavVisibility(); } catch (_) {} }
+        if (!menuLoadedOnce && !menuLoading && typeof loadLuciMenuTree === 'function') {
+          try { loadLuciMenuTree(); } catch (_) {}
+        }
+        if (typeof refreshCurrentTab === 'function') { try { refreshCurrentTab(); } catch (_) {} }
+      }
+    }
+  };
+
+  window.checkWifiStubNow = function() {
+    const ok = queryNativeWifiConnected();
+    window.onNativeWifiStateChanged(ok);
+  };
+
+  window.openDeviceWifiSettings = function() {
+    try {
+      if (window.AndroidBridge && typeof AndroidBridge.openWifiSettings === 'function') {
+        AndroidBridge.openWifiSettings();
+      }
+    } catch (_) {}
+  };
+
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden) {
+      const ok = queryNativeWifiConnected();
+      window.onNativeWifiStateChanged(ok);
+      if (ok) {
+        if (typeof applyModemNavVisibility === 'function') { try { applyModemNavVisibility(); } catch (_) {} }
+        if (typeof refreshCurrentTab === 'function') { try { refreshCurrentTab(); } catch (_) {} }
+      }
+    }
+  });
+
+  window.syncWifiGate = function() {
+    window.onNativeWifiStateChanged(queryNativeWifiConnected());
+  };
+
+  window.syncWifiGate();
+  document.addEventListener('DOMContentLoaded', function() {
+    window.syncWifiGate();
+  });
+  window.addEventListener('load', function() {
+    window.syncWifiGate();
+  });
+  setTimeout(function() {
+    window.syncWifiGate();
+  }, 250);
+</script>
+</body>
+</html>
