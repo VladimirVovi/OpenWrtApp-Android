@@ -2,10 +2,17 @@
 
 🌐 **Language / Язык:** [Русский](README.md) | **English**
 
-![Status](https://img.shields.io/badge/status-beta-4ce5b6?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Android-4ce5b6?style=flat-square)
-![OpenWrt](https://img.shields.io/badge/OpenWrt-25.12-4ce5b6?style=flat-square)
-![Modem](https://img.shields.io/badge/tested%20with-Huawei%20B636--336-4ce5b6?style=flat-square)
+<div align="center">
+
+[![ANDROID | DOWNLOAD APK](https://img.shields.io/badge/ANDROID-DOWNLOAD%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases/latest)
+
+[![Release](https://img.shields.io/github/v/release/VladimirVovi/OpenWrtApp-Android?include_prereleases&color=007ec6&label=release)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases)
+[![OpenWrt](https://img.shields.io/badge/OpenWrt-25.12-007ec6?logo=openwrt&logoColor=white)](https://openwrt.org/)
+[![LTE / 4G](https://img.shields.io/badge/Modem-LTE%20%2F%204G-555555)](#)
+[![License](https://img.shields.io/badge/license-AS%20IS-4c1)](LICENSE)
+
+</div>
+
 
 ![OpenWrtApp Preview](banner.png)
 
