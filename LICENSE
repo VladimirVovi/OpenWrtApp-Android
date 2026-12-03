@@ -13,3 +13,21 @@ Copyright (c) 2026 VladimirVovi
 
 4. КОНФИДЕНЦИАЛЬНОСТЬ
 Программное обеспечение работает в локальном сетевом контуре пользователя, не использует внешние серверы сбора телеметрии и не осуществляет передачу персональных или аутентификационных данных автора или третьих лиц.
+
+================================================================================
+
+TERMS OF USE AND DISCLAIMER (OPENWRTAPP)
+
+Copyright (c) 2026 VladimirVovi
+
+1. GRANT OF RIGHTS
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software (including APK installation packages and accompanying documentation) to install and use the software for personal and non-commercial purposes, subject to the preservation of this notice.
+
+2. "AS IS" PROVISION
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, UNINTERRUPTED OPERATION, OR ABSENCE OF DEFECTS.
+
+3. LIMITATION OF LIABILITY
+IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDERS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES, LOSS OF DATA, HARDWARE MALFUNCTION, LOSS OF ACCESS TO A ROUTER OR MODEM, OR CONNECTION INTERRUPTION ARISING OUT OF THE USE OR INABILITY TO USE THIS SOFTWARE. THE USER ASSUMES FULL RESPONSIBILITY FOR MODIFYING NETWORK CONFIGURATIONS, ROUTING PARAMETERS, SYSTEM SERVICES, AND MODEM FREQUENCY BANDS.
+
+4. PRIVACY
+The software operates strictly within the user's local network perimeter, utilizes no external telemetry servers, and does not transmit personal or authentication data of the author or third parties.
