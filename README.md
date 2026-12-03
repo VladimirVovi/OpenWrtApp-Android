@@ -7,6 +7,20 @@
 ![OpenWrt](https://img.shields.io/badge/OpenWrt-25.12-4ce5b6?style=flat-square)
 ![Modem](https://img.shields.io/badge/tested%20with-Huawei%20B636--336-4ce5b6?style=flat-square)
 
+
+![Android](https://img.shields.io/badge/OS-Android-4ce5b6?style=flat-square)
+![Firmware](https://img.shields.io/badge/Firmware-OpenWrt%2025.12-4ce5b6?style=flat-square)
+![Hardware](https://img.shields.io/badge/LTE%20Modem-Huawei%20B636--336-4ce5b6?style=flat-square)
+![Features](https://img.shields.io/badge/Features-LuCI%20%7C%20SSH%20%7C%20Band%20Lock-4ce5b6?style=flat-square)
+![Privacy](https://img.shields.io/badge/Cloud-No%20Cloud-4ce5b6?style=flat-square)
+![Stage](https://img.shields.io/badge/Stage-Beta%20v1.0.1-4ce5b6?style=flat-square)
+
+
+
+
+
+
+
 ![OpenWrtApp Preview](banner.png)
 
 **OpenWrtApp** — полноценный мобильный центр управления роутерами на базе прошивки OpenWrt, созданный для того, чтобы избавить вас от необходимости каждый раз открывать браузер, вводить адреса и пробираться сквозь десктопный веб-интерфейс ради повседневных настроек. Всё управление домашней или офисной сетью, службами и подключённым оборудованием теперь собрано в одном быстром и понятном приложении прямо на экране смартфона.
