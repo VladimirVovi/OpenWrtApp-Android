@@ -7,7 +7,7 @@
 [![ANDROID | СКАЧАТЬ APK](https://img.shields.io/badge/ANDROID-СКАЧАТЬ%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases/latest)
 
 [![Release](https://img.shields.io/github/v/release/VladimirVovi/OpenWrtApp-Android?include_prereleases&color=007ec6&label=release)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases)
-[![Downloads](https://img.shields.io/github/downloads/VladimirVovi/OpenWrtApp-Android/total?color=2ea44f&label=downloads)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases)
+
 [![OpenWrt](https://img.shields.io/badge/OpenWrt-25.12-007ec6?logo=openwrt&logoColor=white)](https://openwrt.org/)
 [![LTE / 4G](https://img.shields.io/badge/Modem-LTE%20%2F%204G-555555)](#)
 [![License](https://img.shields.io/badge/license-AS%20IS-4c1)](LICENSE)
