@@ -8,12 +8,14 @@
 ![Modem](https://img.shields.io/badge/tested%20with-Huawei%20B636--336-4ce5b6?style=flat-square)
 
 
-![Android](https://img.shields.io/badge/OS-Android-4ce5b6?style=flat-square)
-![Firmware](https://img.shields.io/badge/Firmware-OpenWrt%2025.12-4ce5b6?style=flat-square)
-![Hardware](https://img.shields.io/badge/LTE%20Modem-Huawei%20B636--336-4ce5b6?style=flat-square)
-![Features](https://img.shields.io/badge/Features-LuCI%20%7C%20SSH%20%7C%20Band%20Lock-4ce5b6?style=flat-square)
-![Privacy](https://img.shields.io/badge/Cloud-No%20Cloud-4ce5b6?style=flat-square)
-![Stage](https://img.shields.io/badge/Stage-Beta%20v1.0.1-4ce5b6?style=flat-square)
+
+[![Release](https://img.shields.io/github/v/release/VladimirVovi/OpenWrtApp-Android?include_prereleases&style=flat-square&logo=github&label=Release&color=4ce5b6)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases)
+[![Downloads](https://img.shields.io/github/downloads/VladimirVovi/OpenWrtApp-Android/total?style=flat-square&logo=android&label=Downloads&color=4ce5b6)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases)
+[![Android APK](https://img.shields.io/badge/Android-APK-4ce5b6?style=flat-square&logo=android&logoColor=white)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases/latest)
+[![OpenWrt](https://img.shields.io/badge/OpenWrt-25.12-4ce5b6?style=flat-square&logo=openwrt&logoColor=white)](https://openwrt.org/)
+[![Modem](https://img.shields.io/badge/Modem-Huawei%20B636--336-4ce5b6?style=flat-square&logo=huawei&logoColor=white)](#)
+[![License](https://img.shields.io/badge/License-AS%20IS-4ce5b6?style=flat-square)](LICENSE)
+
 
 
 
