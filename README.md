@@ -5,6 +5,8 @@
 ![OpenWrt](https://img.shields.io/badge/OpenWrt-25.12-4ce5b6?style=flat-square)
 ![Modem](https://img.shields.io/badge/tested%20with-Huawei%20B636--336-4ce5b6?style=flat-square)
 
+![OpenWrtApp Preview](assets/banner.png)
+
 **OpenWrtApp** — Android-клиент для управления роутером OpenWrt и подключённым модемом со смартфона.
 
 > **Внимание:** приложение находится в стадии активного бета-тестирования. Часть функций может меняться или дорабатываться. Разработка и проверка проводились на базе **OpenWrt 25.12** (включая ветку `25.12.6`) в связке с модемом **Huawei B636-336** (`636-336`).
