@@ -9,11 +9,10 @@
 [![Release](https://img.shields.io/github/v/release/VladimirVovi/OpenWrtApp-Android?include_prereleases&color=007ec6&label=release)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases)
 [![Downloads](https://img.shields.io/github/downloads/VladimirVovi/OpenWrtApp-Android/total?color=2ea44f&label=downloads)](https://github.com/VladimirVovi/OpenWrtApp-Android/releases)
 [![OpenWrt](https://img.shields.io/badge/OpenWrt-25.12-007ec6?logo=openwrt&logoColor=white)](https://openwrt.org/)
-[![Modem](https://img.shields.io/badge/Modem-Huawei%20B636--336-555555)](#)
+[![LTE / 4G](https://img.shields.io/badge/Modem-LTE%20%2F%204G-555555)](#)
 [![License](https://img.shields.io/badge/license-AS%20IS-4c1)](LICENSE)
 
 </div>
-
 
 
 ![OpenWrtApp Preview](banner.png)
