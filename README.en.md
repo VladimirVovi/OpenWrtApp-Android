@@ -13,7 +13,7 @@
 
 </div>
 
-![OpenWrtApp Preview](banner.png)
+![OpenWrtApp Preview](banner1.png)
 
 **OpenWrtApp** is an Android app for managing routers running OpenWrt from your phone. It lets you configure the router, manage services, and work with a modem directly over your local network without opening a browser every time or typing addresses manually.
 
