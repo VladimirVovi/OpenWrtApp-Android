@@ -1,0 +1,43 @@
+name: Build openwrt-android-app
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip project archive
+        run: unzip -o "openwrt-android-app*.zip"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Download Gradle 8.7 & Build Release APK and AAB
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q gradle-8.7-bin.zip
+          ./gradle-8.7/bin/gradle assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Prepare Release Artifacts
+        run: |
+          mkdir -p release-artifacts
+          cp app/build/outputs/apk/release/*.apk release-artifacts/
+          cp app/build/outputs/bundle/release/*.aab release-artifacts/
+          ls -la release-artifacts/
+
+      - name: Upload Release APK and AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openwrt-android-app
+          if-no-files-found: error
+          path: release-artifacts/*
